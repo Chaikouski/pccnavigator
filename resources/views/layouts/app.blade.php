@@ -1,114 +1,185 @@
 <!DOCTYPE html>
 <html lang="ru" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    {{-- <title>{{ $product->name }} — PCC Navigator</title> --}}
-        <title>@yield('title', 'PCC Navigator — Производство бытовой и промышленной химии, СТМ')</title>
-
+    <title>@yield('title', 'PCC Navigator — Производство бытовой и промышленной химии, СТМ')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-[#F8FAFC] text-slate-900 font-['Inter',sans-serif] antialiased flex flex-col min-h-screen">
+<body
+    class="bg-[#EEF5FC] text-slate-900 font-sans flex flex-col min-h-screen selection:bg-[#1E88E5]/15 selection:text-[#1565C0]">
 
-    {{-- Сквозная шапка для внутренних страниц (на главной шапка встроена в тёмный Hero-блок) --}}
-    @if(!View::hasSection('custom_header'))
-        <header class="bg-[#0F141C] text-white border-b border-white/10">
-            <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-                <a href="{{ route('home') }}" class="flex items-center gap-3 font-bold text-xl tracking-tight">
-                    <span class="w-9 h-9 rounded-lg bg-sky-500 flex items-center justify-center text-white font-extrabold">P</span>
-                    <span>PCC NAVIGATOR</span>
-                </a>
+    @php
+        $isHome = request()->routeIs('home');
+    @endphp
 
-                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-                    <a href="{{ route('home') }}#about" class="hover:text-white transition">О компании</a>
-                    <a href="{{ route('catalog') }}" class="{{ request()->routeIs('catalog*') || request()->routeIs('product*') ? 'text-white font-semibold' : 'hover:text-white' }} transition">Продукция</a>
-                    <a href="{{ route('home') }}#stm" class="hover:text-white transition">Контрактное производство</a>
-                    <a href="{{ route('home') }}#industries" class="hover:text-white transition">Отрасли</a>
-                    <a href="{{ route('home') }}#contacts" class="hover:text-white transition">Контакты</a>
-                </nav>
+    {{-- Уменьшающаяся шапка в стиле Winter CMS (цвет #0E2F3F при прокрутке) --}}
+    <header id="site-header" data-home="{{ $isHome ? 'true' : 'false' }}"
+        class="{{ $isHome ? 'fixed top-0 inset-x-0 h-24 bg-transparent' : 'sticky top-0 h-20 bg-[#0E2F3F] border-b border-white/10' }} z-40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between gap-8">
+<a href="{{ route('home') }}" class="flex items-center shrink-0 py-2">
+<img id="header-logo"
+     src="{{ asset('images/pcc-logo-full.png') }}"
+     alt="PCC Consumer Products Navigator"
+     style="height: {{ $isHome ? '62px' : '50px' }}; width: auto; transition: height 0.25s ease;"
+     class="block object-contain">
+</a>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-white/85">
+                <a href="{{ route('home') }}#about"
+                    class="hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0">О компании</a>
+                <a href="{{ route('catalog') }}"
+                    class="{{ request()->routeIs('catalog*') || request()->routeIs('product*') ? 'text-[#38BDF8] font-semibold' : 'hover:text-[#38BDF8]' }} transition-colors whitespace-nowrap shrink-0">Продукция</a>
+                <a href="{{ route('home') }}#stm"
+                    class="hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0">Контрактное
+                    производство</a>
+                <a href="{{ route('home') }}#industries"
+                    class="hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0">Отрасли</a>
+                <a href="{{ route('home') }}#contacts"
+                    class="hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0">Контакты</a>
+            </nav>
 
-                <a href="{{ route('home') }}#request" class="bg-white text-slate-900 hover:bg-slate-200 px-5 py-2.5 rounded-lg text-sm font-semibold transition">
-                    Связаться с нами
-                </a>
-            </div>
-        </header>
-    @endif
+            <a href="{{ route('home') }}#request"
+                class="border border-[#38BDF8]/70 text-[#38BDF8] hover:bg-[#38BDF8] hover:text-[#0E2F3F] px-5 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap shrink-0">
+                Связаться с нами
+            </a>
+        </div>
+    </header>
 
-    {{-- Основной контент конкретной страницы --}}
+    {{-- Основной контент --}}
     <div class="flex-1">
         @yield('content')
     </div>
 
-    {{-- Единый тёмный подвал (Footer) для всего сайта --}}
-    <footer id="contacts" class="bg-[#090D13] text-slate-400 border-t border-white/10 py-16 mt-auto">
-        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+    {{-- Подвал в цветах Winter CMS (#0E2F3F и #09202C) --}}
+    <footer id="contacts" class="bg-[#0E2F3F] text-[#B8CEDB] border-t border-white/10 mt-auto">
+        <div class="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-3 gap-12">
             <div>
-                <div class="text-white font-bold text-lg mb-4">PCC NAVIGATOR</div>
-                <p class="text-sm leading-relaxed">
-                    Производство бытовой, профессиональной химии и контрактный розлив.
+                <div class="flex items-center gap-2.5 text-white font-bold text-lg mb-4">
+                    <span
+                        class="w-7 h-7 rounded-lg bg-[#22B8CF]/20 border border-[#38BDF8]/40 flex items-center justify-center text-[#38BDF8] text-xs font-extrabold">P</span>
+                    <span>PCC NAVIGATOR</span>
+                </div>
+                <p class="text-sm leading-relaxed text-[#9BB7C7]">
+                    Производство бытовой, профессиональной химии и контрактный розлив под СТМ с лабораторным контролем
+                    качества.
                 </p>
             </div>
             <div>
-                <div class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Навигация</div>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="{{ route('home') }}#about" class="hover:text-white transition">О компании</a></li>
-                    <li><a href="{{ route('catalog') }}" class="hover:text-white transition">Продукция</a></li>
-                    <li><a href="{{ route('home') }}#stm" class="hover:text-white transition">Контрактное производство</a></li>
+                <div class="text-white font-semibold text-sm mb-4">Навигация</div>
+                <ul class="space-y-2.5 text-sm">
+                    <li><a href="{{ route('home') }}#about" class="hover:text-[#38BDF8] transition-colors">О
+                            компании</a></li>
+                    <li><a href="{{ route('catalog') }}" class="hover:text-[#38BDF8] transition-colors">Каталог
+                            продукции</a></li>
+                    <li><a href="{{ route('home') }}#stm" class="hover:text-[#38BDF8] transition-colors">Контрактное
+                            производство</a></li>
+                    <li><a href="{{ route('home') }}#request" class="hover:text-[#38BDF8] transition-colors">Оставить
+                            заявку</a></li>
                 </ul>
             </div>
             <div>
-                <div class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Коммерческий отдел</div>
-                <p class="text-sm mb-2">Республика Беларусь, Гродненская обл.</p>
-                <p class="text-sm text-white font-medium">info@pccnavigator.by</p>
+                <div class="text-white font-semibold text-sm mb-4">Коммерческий отдел</div>
+                <p class="text-sm mb-2 text-[#9BB7C7]">Республика Беларусь, Гродненская обл.</p>
+                <a href="mailto:info@pccnavigator.by"
+                    class="text-sm text-[#38BDF8] hover:text-white font-medium transition-colors">
+                    info@pccnavigator.by
+                </a>
+            </div>
+        </div>
+        <div class="bg-[#09202C] border-t border-white/10 py-5">
+            <div
+                class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#7E9EB0]">
+                <span>© {{ date('Y') }} PCC Navigator. Все права защищены.</span>
+                <span>Производство бытовой и промышленной химии</span>
             </div>
         </div>
     </footer>
 
-    {{-- Единое всплывающее уведомление (Toast) --}}
-    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-[#0F141C] text-white border border-slate-700 rounded-2xl p-4 shadow-2xl flex items-start gap-3.5 transition-all duration-300 translate-y-10 opacity-0 pointer-events-none">
-        <div id="toast-icon" class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 font-bold">
+    {{-- Всплывающее уведомление (Toast) --}}
+    <div id="toast-notification"
+        class="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-[#0E2F3F] text-white border border-white/15 rounded-2xl p-4 shadow-2xl flex items-start gap-3.5 transition-all duration-300 translate-y-10 opacity-0 pointer-events-none">
+        <div id="toast-icon"
+            class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 font-bold">
             ✓
         </div>
         <div class="flex-1 text-sm">
             <div id="toast-title" class="font-semibold text-white mb-0.5">Заявка отправлена</div>
-            <p id="toast-message" class="text-slate-300 text-xs leading-relaxed"></p>
+            <p id="toast-message" class="text-[#B8CEDB] text-xs leading-relaxed"></p>
         </div>
-        <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-white text-lg leading-none cursor-pointer">
+        <button type="button" onclick="hideToast()"
+            class="text-slate-400 hover:text-white text-lg leading-none cursor-pointer">
             ×
         </button>
     </div>
 
-    <script>
-        let toastTimeout;
+<script>
+    (function () {
+        const header = document.getElementById('site-header');
+        const headerLogo = document.getElementById('header-logo');
+        if (!header) return;
+        const isHome = header.dataset.home === 'true';
 
-        function showToast(title, message, isError = false) {
-            const toast = document.getElementById('toast-notification');
-            const icon = document.getElementById('toast-icon');
-            document.getElementById('toast-title').textContent = title;
-            document.getElementById('toast-message').textContent = message;
-
-            if (isError) {
-                icon.className = 'w-8 h-8 rounded-lg bg-red-500/20 text-red-400 flex items-center justify-center shrink-0 font-bold';
-                icon.textContent = '!';
+        function updateHeader() {
+            const scrolled = window.scrollY > 40;
+            if (scrolled) {
+                header.classList.remove('h-24', 'h-20', 'bg-transparent');
+                header.classList.add('h-16', 'bg-[#0E2F3F]/95', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/10');
+                if (headerLogo) headerLogo.style.height = '40px';
             } else {
-                icon.className = 'w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 font-bold';
-                icon.textContent = '✓';
+                header.classList.remove('h-16', 'bg-[#0E2F3F]/95', 'backdrop-blur-md', 'shadow-lg');
+                if (isHome) {
+                    header.classList.remove('bg-[#0E2F3F]', 'border-b', 'border-white/10');
+                    header.classList.add('h-24', 'bg-transparent');
+                    if (headerLogo) headerLogo.style.height = '62px';
+                } else {
+                    header.classList.add('h-20', 'bg-[#0E2F3F]', 'border-b', 'border-white/10');
+                    if (headerLogo) headerLogo.style.height = '50px';
+                }
             }
-
-            toast.classList.remove('translate-y-10', 'opacity-0', 'pointer-events-none');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(hideToast, 5000);
         }
 
-        function hideToast() {
-            const toast = document.getElementById('toast-notification');
-            toast.classList.add('translate-y-10', 'opacity-0', 'pointer-events-none');
+        window.addEventListener('scroll', updateHeader, { passive: true });
+        updateHeader();
+    })();
+
+    let toastTimeout;
+    function showToast(title, message, isError = false) {
+        const toast = document.getElementById('toast-notification');
+        const icon = document.getElementById('toast-icon');
+        document.getElementById('toast-title').textContent = title;
+        document.getElementById('toast-message').textContent = message;
+
+        if (isError) {
+            icon.className = 'w-8 h-8 rounded-lg bg-red-500/20 text-red-400 flex items-center justify-center shrink-0 font-bold';
+            icon.textContent = '!';
+        } else {
+            icon.className = 'w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 font-bold';
+            icon.textContent = '✓';
         }
-    </script>
+
+        toast.classList.remove('translate-y-10', 'opacity-0', 'pointer-events-none');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(hideToast, 5000);
+    }
+
+    function hideToast() {
+        const toast = document.getElementById('toast-notification');
+        toast.classList.add('translate-y-10', 'opacity-0', 'pointer-events-none');
+    }
+</script>
 
     @stack('scripts')
 </body>
+
 </html>
