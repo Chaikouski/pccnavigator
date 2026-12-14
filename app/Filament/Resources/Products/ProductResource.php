@@ -56,7 +56,7 @@ class ProductResource extends Resource
                             ->required()
                             ->maxLength(255)
                             ->live(onBlur: true)
-                            ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state))),
+                            ->afterStateUpdated(fn(Set $set, ?string $state) => $set('slug', Str::slug($state))),
 
                         TextInput::make('slug')
                             ->label('URL-адрес (Slug)')
@@ -89,7 +89,14 @@ class ProductResource extends Resource
                         RichEditor::make('description')
                             ->label('Подробное описание, способ применения и состав')
                             ->toolbarButtons([
-                                'bold', 'italic', 'bulletList', 'orderedList', 'h2', 'h3', 'undo', 'redo',
+                                'bold',
+                                'italic',
+                                'bulletList',
+                                'orderedList',
+                                'h2',
+                                'h3',
+                                'undo',
+                                'redo',
                             ]),
 
                         KeyValue::make('specifications')
@@ -106,11 +113,15 @@ class ProductResource extends Resource
                         FileUpload::make('image')
                             ->label('Фото продукции')
                             ->image()
+                            ->disk('public')
+                            ->visibility('public')
                             ->directory('products/images'),
 
                         FileUpload::make('msds_file')
                             ->label('Паспорт безопасности (MSDS)')
                             ->acceptedFileTypes(['application/pdf'])
+                            ->disk('public')
+                            ->visibility('public')
                             ->directory('products/docs')
                             ->downloadable()
                             ->openable(),
@@ -118,6 +129,8 @@ class ProductResource extends Resource
                         FileUpload::make('tds_file')
                             ->label('Техническое описание (TDS)')
                             ->acceptedFileTypes(['application/pdf'])
+                            ->disk('public')
+                            ->visibility('public')
                             ->directory('products/docs')
                             ->downloadable()
                             ->openable(),
@@ -130,6 +143,7 @@ class ProductResource extends Resource
             ->columns([
                 ImageColumn::make('image')
                     ->label('Фото')
+                    ->disk('public')
                     ->square(),
 
                 TextColumn::make('sku')
