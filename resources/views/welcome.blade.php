@@ -145,28 +145,35 @@
                     Смотреть весь каталог →
                 </a>
             </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                @forelse($categories as $index => $category)
-                    <a href="{{ route('catalog', ['category' => $category->slug]) }}"
-                        class="group bg-[#143B4E]/80 border border-white/10 rounded-2xl p-6 hover:border-[#38BDF8] hover:bg-[#17445A] transition-all block">
-                        <div
-                            class="w-10 h-10 rounded-xl bg-[#2CA9CB]/20 text-[#38BDF8] group-hover:bg-[#2CA9CB] group-hover:text-white flex items-center justify-center font-bold text-sm mb-5 transition-colors tabular-nums">
-                            {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
-                        </div>
-                        <h3 class="font-bold text-lg text-white mb-2 group-hover:text-[#38BDF8] transition-colors">
-                            {{ $category->name }}
-                        </h3>
-                        <p class="text-sm text-[#B8CEDB] leading-relaxed">{{ $category->description }}</p>
-                    </a>
-                @empty
-                    <div
-                        class="col-span-full text-center py-12 bg-[#143B4E]/60 rounded-2xl border border-dashed border-white/20 text-[#B8CEDB]">
-                        Категории пока не добавлены. Создайте их в админ-панели (<code class="text-white">/admin</code>).
-                    </div>
-                @endforelse
-            </div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+    @forelse($categories as $index => $category)
+        <a href="{{ route('catalog', ['category' => $category->slug]) }}"
+            class="group bg-[#143B4E]/80 border border-white/10 rounded-2xl p-6 hover:border-[#38BDF8] hover:bg-[#17445A] transition-all block">
+            @if($category->image)
+                <div class="rounded-xl bg-white p-1.5 mb-5 flex items-center justify-center overflow-hidden shadow-sm"
+                     style="width: 72px; height: 72px;">
+                    <img src="{{ asset('storage/' . $category->image) }}"
+                         alt="{{ $category->name }}"
+                         class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
+                </div>
+            @else
+                <div
+                    class="w-10 h-10 rounded-xl bg-[#2CA9CB]/20 text-[#38BDF8] group-hover:bg-[#2CA9CB] group-hover:text-white flex items-center justify-center font-bold text-sm mb-5 transition-colors tabular-nums">
+                    {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
+                </div>
+            @endif
+            <h3 class="font-bold text-lg text-white mb-2 group-hover:text-[#38BDF8] transition-colors">
+                {{ $category->name }}
+            </h3>
+            <p class="text-sm text-[#B8CEDB] leading-relaxed">{{ $category->description }}</p>
+        </a>
+    @empty
+        <div
+            class="col-span-full text-center py-12 bg-[#143B4E]/60 rounded-2xl border border-dashed border-white/20 text-[#B8CEDB]">
+            Категории пока не добавлены. Создайте их в админ-панели (<code class="text-white">/admin</code>).
         </div>
+    @endforelse
+</div>
     </section>
 
     {{-- 4. КОНТРАКТНОЕ ПРОИЗВОДСТВО СТМ (СВЕТЛЫЙ БЛОК #F2F7FB) --}}

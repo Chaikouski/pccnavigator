@@ -38,7 +38,7 @@ class CategoryResource extends Resource
                             ->required()
                             ->maxLength(255)
                             ->live(onBlur: true)
-                            ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state))),
+                            ->afterStateUpdated(fn(Set $set, ?string $state) => $set('slug', Str::slug($state))),
 
                         TextInput::make('slug')
                             ->label('URL-адрес (Slug)')
@@ -54,7 +54,9 @@ class CategoryResource extends Resource
                         FileUpload::make('image')
                             ->label('Обложка категории')
                             ->image()
+                            ->disk('public')
                             ->directory('categories')
+                            ->visibility('public')
                             ->columnSpanFull(),
 
                         TextInput::make('sort_order')
@@ -73,7 +75,7 @@ class CategoryResource extends Resource
     {
         return $table
             ->columns([
-                ImageColumn::make('image')->label('Обложка')->square(),
+                ImageColumn::make('image')->label('Обложка')->disk('public')->square(),
                 TextColumn::make('name')->label('Название')->searchable()->sortable(),
                 TextColumn::make('slug')->label('URL'),
                 TextColumn::make('sort_order')->label('Порядок')->sortable(),

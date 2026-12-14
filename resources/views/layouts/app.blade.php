@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="512x512" href="{{ asset('favicon.png') }}?v=2">
+<link rel="shortcut icon" type="image/png" href="{{ asset('favicon.png') }}?v=2">
+<link rel="apple-touch-icon" href="{{ asset('favicon.png') }}?v=2">
     <title>@yield('title', 'PCC Navigator — Производство бытовой и промышленной химии, СТМ')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,18 +67,17 @@
     {{-- Подвал в цветах Winter CMS (#0E2F3F и #09202C) --}}
     <footer id="contacts" class="bg-[#0E2F3F] text-[#B8CEDB] border-t border-white/10 mt-auto">
         <div class="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-3 gap-12">
-            <div>
-                <div class="flex items-center gap-2.5 text-white font-bold text-lg mb-4">
-                    <span
-                        class="w-7 h-7 rounded-lg bg-[#22B8CF]/20 border border-[#38BDF8]/40 flex items-center justify-center text-[#38BDF8] text-xs font-extrabold">P</span>
-                    <span>PCC NAVIGATOR</span>
-                </div>
-                <p class="text-sm leading-relaxed text-[#9BB7C7]">
-                    Производство бытовой, профессиональной химии и контрактный розлив под СТМ с лабораторным контролем
-                    качества.
-                </p>
-            </div>
-            <div>
+<div>
+<a href="{{ route('home') }}" class="inline-block" style="margin-bottom: 16px;">
+    <img src="{{ asset('images/pcc-logo-full.png') }}"
+         alt="PCC Consumer Products Navigator"
+         style="height: 56px; width: auto;"
+         class="block object-contain">
+</a>
+    <p class="text-sm leading-relaxed">
+        Производство бытовой, профессиональной химии и контрактный розлив под СТМ с лабораторным контролем качества.
+    </p>
+</div>            <div>
                 <div class="text-white font-semibold text-sm mb-4">Навигация</div>
                 <ul class="space-y-2.5 text-sm">
                     <li><a href="{{ route('home') }}#about" class="hover:text-[#38BDF8] transition-colors">О
@@ -90,18 +92,18 @@
             </div>
             <div>
                 <div class="text-white font-semibold text-sm mb-4">Коммерческий отдел</div>
-                <p class="text-sm mb-2 text-[#9BB7C7]">Республика Беларусь, Гродненская обл.</p>
-                <a href="mailto:info@pccnavigator.by"
+                <p class="text-sm mb-2 text-[#9BB7C7]">Республика Беларусь, 230003, Гродно, Скидельское шоссе, 20A/2</p>
+                <a href="mailto:info@navigatorhim.by"
                     class="text-sm text-[#38BDF8] hover:text-white font-medium transition-colors">
-                    info@pccnavigator.by
+                    info@navigatorhim.by
                 </a>
             </div>
         </div>
         <div class="bg-[#09202C] border-t border-white/10 py-5">
             <div
                 class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#7E9EB0]">
-                <span>© {{ date('Y') }} PCC Navigator. Все права защищены.</span>
-                <span>Производство бытовой и промышленной химии</span>
+                <span>© {{ date('Y') }} PCC Consumer Prodacts Navigator. Все права защищены.</span>
+                <span>Производитель профессиональной, бытовой химии и средств для клининга</span>
             </div>
         </div>
     </footer>
