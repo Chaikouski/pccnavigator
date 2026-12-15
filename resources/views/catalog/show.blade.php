@@ -159,8 +159,6 @@
 <script type="application/ld+json">{!! json_encode($productSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
 @endpush
 
-@section('title', $product->name . ' — PCC Navigator')
-
 @section('content')
     <main class="max-w-7xl mx-auto px-6 py-12">
         <div class="text-xs text-slate-500 mb-6">
