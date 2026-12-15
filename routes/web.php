@@ -20,7 +20,7 @@ Route::post('/leads', function (Request $request) {
         'message' => 'nullable|string|max:2000',
     ]);
 
-       $lead = Lead::create($validated);
+    $lead = Lead::create($validated);
 
     // Проверяем настройки уведомлений из админки
     $setting = Setting::first();
@@ -39,7 +39,6 @@ Route::post('/leads', function (Request $request) {
 
     return redirect('/#request')->with('success', 'Спасибо! Ваша заявка принята.');
 })->name('leads.store');
-
 
 // Главная страница: передаём активные категории из БД
 Route::get('/', function () {
@@ -85,3 +84,62 @@ Route::get('/catalog/{slug}', function (string $slug) {
 
     return view('catalog.show', compact('product'));
 })->name('product.show');
+
+// Карта сайта (XML Sitemap) для поисковых систем
+Route::get('/sitemap.xml', function () {
+    $urls = [
+        [
+            'loc' => route('home'),
+            'lastmod' => now()->toAtomString(),
+            'changefreq' => 'weekly',
+            'priority' => '1.0',
+        ],
+        [
+            'loc' => route('catalog'),
+            'lastmod' => now()->toAtomString(),
+            'changefreq' => 'weekly',
+            'priority' => '0.9',
+        ],
+    ];
+
+    $categories = Category::where('is_active', true)
+        ->orderBy('sort_order')
+        ->get();
+
+    foreach ($categories as $category) {
+        $urls[] = [
+            'loc' => route('catalog', ['category' => $category->slug]),
+            'lastmod' => ($category->updated_at ?? now())->toAtomString(),
+            'changefreq' => 'weekly',
+            'priority' => '0.8',
+        ];
+    }
+
+    $products = Product::where('is_active', true)
+        ->latest('updated_at')
+        ->get();
+
+    foreach ($products as $product) {
+        $urls[] = [
+            'loc' => route('product.show', $product->slug),
+            'lastmod' => ($product->updated_at ?? now())->toAtomString(),
+            'changefreq' => 'monthly',
+            'priority' => '0.8',
+        ];
+    }
+
+    $items = collect($urls)->map(fn ($u) =>
+        "  <url>\n" .
+        "    <loc>" . e($u['loc']) . "</loc>\n" .
+        "    <lastmod>{$u['lastmod']}</lastmod>\n" .
+        "    <changefreq>{$u['changefreq']}</changefreq>\n" .
+        "    <priority>{$u['priority']}</priority>\n" .
+        "  </url>"
+    )->implode("\n");
+
+    $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" .
+           "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n" .
+           "{$items}\n</urlset>";
+
+    return response($xml, 200, ['Content-Type' => 'application/xml; charset=utf-8']);
+})->name('sitemap');

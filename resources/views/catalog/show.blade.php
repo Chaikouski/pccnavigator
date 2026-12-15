@@ -112,6 +112,53 @@
 </html> --}}
 @extends('layouts.app')
 
+@php
+    $productDesc = \Illuminate\Support\Str::limit(
+        strip_tags($product->short_description ?: $product->name . ' — оптовые поставки и контрактное производство СТМ от PCC Navigator.'),
+        160
+    );
+    $productImage = $product->image ? asset('storage/' . $product->image) : asset('images/hero-chemistry.jpg');
+    $productSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'Product',
+                'name' => $product->name,
+                'description' => $productDesc,
+                'sku' => $product->sku,
+                'category' => $product->category->name ?? null,
+                'image' => $productImage,
+                'brand' => [
+                    '@type' => 'Brand',
+                    'name' => $product->brand ?: 'PCC Navigator',
+                ],
+                'manufacturer' => [
+                    '@type' => 'Organization',
+                    'name' => 'PCC Consumer Products Navigator',
+                ],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Главная', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Каталог', 'item' => route('catalog')],
+                    ['@type' => 'ListItem', 'position' => 3, 'name' => $product->name, 'item' => route('product.show', $product->slug)],
+                ],
+            ],
+        ],
+    ];
+@endphp
+
+@section('title', $product->name . ' — PCC Navigator')
+@section('meta_description', $productDesc)
+@section('og_type', 'product')
+@section('og_image', $productImage)
+@section('canonical', route('product.show', $product->slug))
+
+@push('head')
+<script type="application/ld+json">{!! json_encode($productSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+@endpush
+
 @section('title', $product->name . ' — PCC Navigator')
 
 @section('content')
