@@ -194,10 +194,10 @@
     {{-- <div class="bg-[#0F141C] text-white py-14"> --}}
         <div class="bg-gradient-to-b from-[#E5EFF9] to-[#EEF5FC] border-b border-[#D4E3F2] py-14">
             <div class="max-w-7xl mx-auto px-6">
-                <div class="text-xs text-slate-400 mb-3">
-                    <a href="{{ route('home') }}" class="hover:text-white">Главная</a> / Каталог продукции
+                <div class="text-xs text-slate-500 mb-3">
+                    <a href="{{ route('home') }}" class="hover:text-[#0E2F3F]">Главная</a> / Каталог продукции
                 </div>
-                <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">Каталог продукции</h1>
+                <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#0E2F3F]">Каталог продукции</h1>
             </div>
         </div>
 
