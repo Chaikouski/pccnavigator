@@ -5,57 +5,41 @@
 @section('canonical', route('contacts'))
 
 @section('content')
-    {{-- 1. Заголовок страницы и быстрый доступ --}}
-    <section class="bg-[#0E2F3F] text-white pt-32 pb-16 border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-6">
+    {{-- 1. Заголовок страницы и быстрый доступ (с фоновой обложкой) --}}
+    <section class="relative bg-[#0E2F3F] text-white pt-32 pb-16 border-b border-white/10 overflow-hidden">
+        <img src="{{ asset('images/contacts-cover.jpg') }}"
+            alt="" aria-hidden="true"
+            class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="pointer-events-none absolute inset-0"
+            style="background: linear-gradient(to bottom, rgba(14, 47, 63, 0.78), rgba(19, 43, 68, 0.58), rgba(14, 47, 63, 0.84));"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
             <div class="text-xs text-[#9BB7C7] mb-4 flex items-center gap-2">
                 <a href="{{ route('home') }}" class="hover:text-white transition-colors">Главная</a>
                 <span aria-hidden="true">/</span>
                 <span class="text-white">Контакты</span>
             </div>
 
-            <div class="grid lg:grid-cols-12 gap-10 items-stretch">
-                <div class="lg:col-span-6 flex flex-col justify-between">
-                    <div>
-                        <p class="text-sm font-semibold text-[#38BDF8] mb-3">
-                            Гродно · Республика Беларусь · ISO 9001:2015
-                        </p>
-                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-[1.12] [text-wrap:balance]">
-                            Контакты и прямая связь с предприятием
-                        </h1>
-                        <p class="mt-4 text-base sm:text-lg text-[#B8CEDB] leading-relaxed max-w-2xl">
-                            ООО «ПЦЦ Консьюмер Продактс Навигатор» — производитель бытовой, профессиональной химии и ПЭТ-упаковки в составе концерна PCC Consumer Products (Германия).
-                        </p>
-                    </div>
+            <div class="max-w-3xl">
+                <p class="text-sm font-semibold text-[#38BDF8] mb-3">
+                    Гродно · Республика Беларусь · ISO 9001:2015
+                </p>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-[1.12] [text-wrap:balance]">
+                    Контакты и прямая связь с предприятием
+                </h1>
+                <p class="mt-4 text-base sm:text-lg text-[#B8CEDB] leading-relaxed max-w-2xl">
+                    ООО «ПЦЦ Консьюмер Продактс Навигатор» — производитель бытовой, профессиональной химии и ПЭТ-упаковки в составе концерна PCC Consumer Products (Германия).
+                </p>
 
-                    <div class="mt-8 flex flex-wrap gap-3">
-                        <a href="#feedback-form"
-                            class="inline-flex items-center justify-center rounded-lg bg-[#38BDF8] text-[#0E2F3F] hover:bg-sky-300 px-5 py-3 text-sm font-semibold transition-colors whitespace-nowrap">
-                            Направить обращение
-                        </a>
-                        <button type="button" onclick="copyText('230003, Республика Беларусь, г. Гродно, Скидельское шоссе, 20А/2', 'Адрес скопирован', this)"
-                            class="inline-flex items-center justify-center rounded-lg border border-white/20 text-white hover:bg-white/10 px-4 py-3 text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer">
-                            Скопировать адрес
-                        </button>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-6">
-                    <div class="relative h-64 sm:h-80 lg:h-full lg:min-h-[320px] w-full overflow-hidden rounded-xl border border-white/15 bg-[#09202C]">
-                        <img
-                            src="{{ asset('images/contacts-cover.jpg') }}"
-                            alt="Административное здание ООО «ПЦЦ Консьюмер Продактс Навигатор» в Гродно"
-                            class="h-full w-full object-cover object-center"
-                        >
-                        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#09202C]/85 via-[#09202C]/35 to-transparent"></div>
-                        <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-5">
-                            <div>
-                                <div class="text-xs text-[#B8CEDB]">Административный корпус</div>
-                                <div class="text-sm font-semibold text-white">г. Гродно, Скидельское шоссе, 20А/2</div>
-                            </div>
-                            <span class="text-xs font-medium text-[#B8CEDB] tabular-nums">УНП 500523189</span>
-                        </div>
-                    </div>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="#feedback-form"
+                        class="inline-flex items-center justify-center rounded-lg bg-[#38BDF8] text-[#0E2F3F] hover:bg-sky-300 px-5 py-3 text-sm font-semibold transition-colors whitespace-nowrap">
+                        Направить обращение
+                    </a>
+                    <button type="button" onclick="copyText('230003, Республика Беларусь, г. Гродно, Скидельское шоссе, 20А/2', 'Адрес скопирован', this)"
+                        class="inline-flex items-center justify-center rounded-lg border border-white/20 text-white hover:bg-white/10 px-4 py-3 text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer">
+                        Скопировать адрес
+                    </button>
                 </div>
             </div>
 
@@ -470,12 +454,15 @@
             if (!buttonEl.dataset.originalText) {
                 buttonEl.dataset.originalText = buttonEl.textContent.trim();
             }
+            const copiedClass = buttonEl.classList.contains('text-white')
+                ? 'text-emerald-300'
+                : 'text-emerald-700';
             buttonEl.textContent = 'Скопировано';
-            buttonEl.classList.add('text-emerald-700');
+            buttonEl.classList.add(copiedClass);
             clearTimeout(buttonEl._copyTimer);
             buttonEl._copyTimer = setTimeout(function () {
                 buttonEl.textContent = buttonEl.dataset.originalText;
-                buttonEl.classList.remove('text-emerald-700');
+                buttonEl.classList.remove(copiedClass);
             }, 2000);
         }
         if (typeof showToast === 'function') {
