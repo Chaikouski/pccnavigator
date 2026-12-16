@@ -5,110 +5,87 @@
 @section('canonical', route('contacts'))
 
 @section('content')
-    {{-- 1. ПЕРВЫЙ ЭКРАН С ФОНОМ ЗДАНИЯ (В СТИЛЕ ГЛАВНОЙ СТРАНИЦЫ) --}}
-    <section class="relative bg-[#132B44] text-white overflow-hidden">
-        <img src="{{ asset('images/contacts-cover.jpg') }}"
-            alt="Административное здание ООО «ПЦЦ Консьюмер Продактс Навигатор» в Гродно"
-            class="absolute inset-0 w-full h-full object-cover object-center">
-        <div class="absolute inset-0 bg-gradient-to-b from-[#0E2F3F]/82 via-[#132B44]/62 to-[#0E2F3F]/88"></div>
+    {{-- 1. Заголовок страницы и быстрый доступ --}}
+    <section class="bg-[#0E2F3F] text-white pt-32 pb-16 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-xs text-[#9BB7C7] mb-4 flex items-center gap-2">
+                <a href="{{ route('home') }}" class="hover:text-white transition-colors">Главная</a>
+                <span aria-hidden="true">/</span>
+                <span class="text-white">Контакты</span>
+            </div>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-6 pt-36 pb-20 lg:pt-44 lg:pb-24">
-            <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-                <div class="lg:col-span-7">
-                    <p class="text-sm font-semibold text-[#38BDF8] mb-4">
-                        Гродно · Республика Беларусь · ISO 9001:2015
-                    </p>
-                    <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-medium text-white leading-[1.08] mb-6 [text-wrap:balance]">
-                        Контакты и прямая связь с предприятием
-                    </h1>
-                    <p class="text-lg text-slate-200 mb-8 leading-relaxed max-w-2xl">
-                        ООО «ПЦЦ Консьюмер Продактс Навигатор» — производство бытовой, профессиональной химии и ПЭТ-упаковки в составе концерна PCC Consumer Products (Германия).
-                    </p>
-                    <div class="flex flex-wrap items-center gap-4">
+            <div class="grid lg:grid-cols-12 gap-10 items-stretch">
+                <div class="lg:col-span-6 flex flex-col justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-[#38BDF8] mb-3">
+                            Гродно · Республика Беларусь · ISO 9001:2015
+                        </p>
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-[1.12] [text-wrap:balance]">
+                            Контакты и прямая связь с предприятием
+                        </h1>
+                        <p class="mt-4 text-base sm:text-lg text-[#B8CEDB] leading-relaxed max-w-2xl">
+                            ООО «ПЦЦ Консьюмер Продактс Навигатор» — производитель бытовой, профессиональной химии и ПЭТ-упаковки в составе концерна PCC Consumer Products (Германия).
+                        </p>
+                    </div>
+
+                    <div class="mt-8 flex flex-wrap gap-3">
                         <a href="#feedback-form"
-                            class="bg-[#1E88E5] hover:bg-[#38BDF8] hover:text-[#0E2F3F] text-white px-7 py-3.5 rounded-xl font-semibold text-sm shadow-lg shadow-black/20 transition-colors whitespace-nowrap">
+                            class="inline-flex items-center justify-center rounded-lg bg-[#38BDF8] text-[#0E2F3F] hover:bg-sky-300 px-5 py-3 text-sm font-semibold transition-colors whitespace-nowrap">
                             Направить обращение
                         </a>
-                        <button type="button"
-                            onclick="copyText('230003, Республика Беларусь, г. Гродно, Скидельское шоссе, 20А/2', 'Адрес скопирован', this)"
-                            class="bg-white/10 hover:bg-white/20 backdrop-blur-xs text-white border border-white/25 px-7 py-3.5 rounded-xl font-semibold text-sm transition-colors whitespace-nowrap cursor-pointer">
+                        <button type="button" onclick="copyText('230003, Республика Беларусь, г. Гродно, Скидельское шоссе, 20А/2', 'Адрес скопирован', this)"
+                            class="inline-flex items-center justify-center rounded-lg border border-white/20 text-white hover:bg-white/10 px-4 py-3 text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer">
                             Скопировать адрес
                         </button>
                     </div>
                 </div>
 
-                <div class="lg:col-span-5">
-                    <div class="bg-[#091E2C]/80 border border-white/15 rounded-2xl p-6 sm:p-7 shadow-2xl">
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
-                            <span class="text-base font-medium tracking-wide text-white">Основные контакты</span>
-                            <span class="text-xs font-medium tracking-wide text-[#38BDF8] tabular-nums">УНП 500523189</span>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                            <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                                <div class="flex items-center justify-between gap-2 mb-1.5">
-                                    <span class="text-[11px] font-medium text-[#38BDF8]">Адрес предприятия</span>
-                                    <button type="button" onclick="copyText('230003, Республика Беларусь, г. Гродно, Скидельское шоссе, 20А/2', 'Адрес скопирован', this)"
-                                        class="text-[11px] font-medium text-slate-300 hover:text-white cursor-pointer">
-                                        Копировать
-                                    </button>
-                                </div>
-                                <div class="text-[15px] font-medium text-white leading-snug">г. Гродно, Скидельское шоссе, 20А/2</div>
-                                <p class="text-[12px] text-[#C8DCE8] mt-1.5 leading-relaxed">Индекс 230003 · Беларусь</p>
+                <div class="lg:col-span-6">
+                    <div class="relative h-64 sm:h-80 lg:h-full lg:min-h-[320px] w-full overflow-hidden rounded-xl border border-white/15 bg-[#09202C]">
+                        <img
+                            src="{{ asset('images/contacts-cover.jpg') }}"
+                            alt="Административное здание ООО «ПЦЦ Консьюмер Продактс Навигатор» в Гродно"
+                            class="h-full w-full object-cover object-center"
+                        >
+                        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#09202C]/85 via-[#09202C]/35 to-transparent"></div>
+                        <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-5">
+                            <div>
+                                <div class="text-xs text-[#B8CEDB]">Административный корпус</div>
+                                <div class="text-sm font-semibold text-white">г. Гродно, Скидельское шоссе, 20А/2</div>
                             </div>
-                            <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                                <div class="flex items-center justify-between gap-2 mb-1.5">
-                                    <span class="text-[11px] font-medium text-[#38BDF8]">Приемная и факс</span>
-                                    <button type="button" onclick="copyText('+375 (152) 68-53-31', 'Телефон скопирован', this)"
-                                        class="text-[11px] font-medium text-slate-300 hover:text-white cursor-pointer">
-                                        Копировать
-                                    </button>
-                                </div>
-                                <a href="tel:+375152685331" class="block text-[15px] font-medium text-white hover:text-[#38BDF8] transition-colors leading-snug tabular-nums">
-                                    +375 (152) 68-53-31
-                                </a>
-                                <a href="tel:+375297881275" class="block text-[13px] text-[#C8DCE8] hover:text-white transition-colors mt-1.5 tabular-nums">
-                                    +375 (29) 788-12-75
-                                </a>
-                            </div>
-                            <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                                <div class="flex items-center justify-between gap-2 mb-1.5">
-                                    <span class="text-[11px] font-medium text-[#38BDF8]">Электронная почта</span>
-                                    <button type="button" onclick="copyText('info@navigatorhim.by', 'Email скопирован', this)"
-                                        class="text-[11px] font-medium text-slate-300 hover:text-white cursor-pointer">
-                                        Копировать
-                                    </button>
-                                </div>
-                                <a href="mailto:info@navigatorhim.by" class="block text-[15px] font-medium text-white hover:text-[#38BDF8] transition-colors leading-snug break-all">
-                                    info@navigatorhim.by
-                                </a>
-                                <p class="text-[12px] text-[#C8DCE8] mt-1.5 leading-relaxed">Официальная переписка</p>
-                            </div>
-                            <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                                <div class="text-[11px] font-medium text-[#38BDF8] mb-1.5">Режим работы</div>
-                                <div class="text-[15px] font-medium text-white leading-snug tabular-nums">Пн–Пт: 08:45–17:15</div>
-                                <p class="text-[12px] text-[#C8DCE8] mt-1.5 leading-relaxed">Сб–Вс: выходной</p>
-                            </div>
+                            <span class="text-xs font-medium text-[#B8CEDB] tabular-nums">УНП 500523189</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="mt-16 pt-10 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-8">
-                <div>
-                    <div class="text-3xl font-extrabold text-white tabular-nums">Пн–Пт</div>
-                    <div class="text-sm text-slate-300 mt-1">08:45–17:15 · работа офиса и отгрузок</div>
+            {{-- Полоса быстрых контактов (4 колонки) --}}
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 rounded-xl border border-white/15 bg-[#09202C]/70">
+                <div class="p-5">
+                    <div class="text-xs text-[#9BB7C7]">Адрес предприятия</div>
+                    <div class="mt-1.5 text-sm font-semibold text-white">г. Гродно, Скидельское шоссе, 20А/2</div>
+                    <div class="mt-1 text-xs text-[#9BB7C7]">Индекс 230003 · Республика Беларусь</div>
                 </div>
-                <div>
-                    <div class="text-3xl font-extrabold text-[#38BDF8] tabular-nums">20А/2</div>
-                    <div class="text-sm text-slate-300 mt-1">Скидельское шоссе, г. Гродно</div>
+                <div class="p-5">
+                    <div class="text-xs text-[#9BB7C7]">Приемная и факс</div>
+                    <a href="tel:+375152685331" class="mt-1.5 block text-sm font-semibold text-white hover:text-[#38BDF8] transition-colors tabular-nums">
+                        +375 (152) 68-53-31
+                    </a>
+                    <a href="tel:+375297881275" class="mt-1 block text-xs text-[#9BB7C7] hover:text-white transition-colors tabular-nums">
+                        +375 (29) 788-12-75
+                    </a>
                 </div>
-                <div>
-                    <div class="text-3xl font-extrabold text-white">B2B и СТМ</div>
-                    <div class="text-sm text-slate-300 mt-1">прямые специалисты по продажам</div>
+                <div class="p-5">
+                    <div class="text-xs text-[#9BB7C7]">Электронная почта</div>
+                    <a href="mailto:info@navigatorhim.by" class="mt-1.5 block text-sm font-semibold text-[#38BDF8] hover:text-white transition-colors">
+                        info@navigatorhim.by
+                    </a>
+                    <div class="mt-1 text-xs text-[#9BB7C7]">Официальная переписка и заявки</div>
                 </div>
-                <div>
-                    <div class="text-3xl font-extrabold text-white">Розница</div>
-                    <div class="text-sm text-slate-300 mt-1">для физлиц за наличный расчет</div>
+                <div class="p-5">
+                    <div class="text-xs text-[#9BB7C7]">Режим работы</div>
+                    <div class="mt-1.5 text-sm font-semibold text-white tabular-nums">Пн – Пт: 08:45 – 17:15</div>
+                    <div class="mt-1 text-xs text-[#9BB7C7]">Сб – Вс: выходной</div>
                 </div>
             </div>
         </div>
@@ -493,15 +470,12 @@
             if (!buttonEl.dataset.originalText) {
                 buttonEl.dataset.originalText = buttonEl.textContent.trim();
             }
-            const copiedClass = buttonEl.classList.contains('text-white')
-                ? 'text-emerald-300'
-                : 'text-emerald-700';
             buttonEl.textContent = 'Скопировано';
-            buttonEl.classList.add(copiedClass);
+            buttonEl.classList.add('text-emerald-700');
             clearTimeout(buttonEl._copyTimer);
             buttonEl._copyTimer = setTimeout(function () {
                 buttonEl.textContent = buttonEl.dataset.originalText;
-                buttonEl.classList.remove(copiedClass);
+                buttonEl.classList.remove('text-emerald-700');
             }, 2000);
         }
         if (typeof showToast === 'function') {
