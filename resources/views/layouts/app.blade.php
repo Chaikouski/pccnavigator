@@ -107,6 +107,12 @@
                             производство</a></li>
                     <li><a href="{{ route('home') }}#request" class="hover:text-[#38BDF8] transition-colors">Оставить
                             заявку</a></li>
+                    <li><a href="{{ route('home') }}#request" class="hover:text-[#38BDF8] transition-colors">Контакты
+                        </a></li>
+                    <li><a href="{{ route('home') }}#request" class="hover:text-[#38BDF8] transition-colors">Новости
+                        </a></li>
+                    <li><a href="{{ route('home') }}#request" class="hover:text-[#38BDF8] transition-colors">Вакансии
+                        </a></li>
                 </ul>
             </div>
             <div>

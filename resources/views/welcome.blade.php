@@ -80,25 +80,25 @@
                         </div>
                         <div class="grid grid-cols-2 gap-3.5">
                             <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                                <span class="block text-[11px] font-medium text-[#38BDF8] tabular-nums mb-1.5">01</span>
+                                {{-- <span class="block text-[11px] font-medium text-[#38BDF8] tabular-nums mb-1.5">01</span> --}}
                                 <div class="text-[15px] font-medium text-white leading-snug">R&amp;D Лаборатория</div>
                                 <p class="text-[13px] text-[#C8DCE8] mt-1.5 leading-relaxed">Разработка и адаптация формул
                                     под ТЗ</p>
                             </div>
                             <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                                <span class="block text-[11px] font-medium text-[#38BDF8] tabular-nums mb-1.5">02</span>
+                                {{-- <span class="block text-[11px] font-medium text-[#38BDF8] tabular-nums mb-1.5">02</span> --}}
                                 <div class="text-[15px] font-medium text-white leading-snug">Контроль сырья</div>
                                 <p class="text-[13px] text-[#C8DCE8] mt-1.5 leading-relaxed">Паспорта качества на каждую
                                     партию</p>
                             </div>
                             <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                                <span class="block text-[11px] font-medium text-[#38BDF8] tabular-nums mb-1.5">03</span>
+                                {{-- <span class="block text-[11px] font-medium text-[#38BDF8] tabular-nums mb-1.5">03</span> --}}
                                 <div class="text-[15px] font-medium text-white leading-snug">Гибкая тара</div>
                                 <p class="text-[13px] text-[#C8DCE8] mt-1.5 leading-relaxed">От флаконов 500 мл до еврокубов
                                     1000 л</p>
                             </div>
                             <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                                <span class="block text-[11px] font-medium text-[#38BDF8] tabular-nums mb-1.5">04</span>
+                                {{-- <span class="block text-[11px] font-medium text-[#38BDF8] tabular-nums mb-1.5">04</span> --}}
                                 <div class="text-[15px] font-medium text-white leading-snug">Документация</div>
                                 <p class="text-[13px] text-[#C8DCE8] mt-1.5 leading-relaxed">Полные пакеты MSDS и TDS в
                                     каталоге</p>
@@ -133,7 +133,7 @@
     <section id="about" class="py-24 bg-[#F2F7FB]">
         <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center">
             <div class="lg:col-span-5">
-                <p class="text-xs font-semibold uppercase tracking-wider text-[#2CA9CB]">О предприятии</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#2CA9CB]">О компании</p>
                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0E2F3F] mt-2 mb-5 [text-wrap:balance]">
                     Технологичность и стабильность поставок
                 </h2>
@@ -240,25 +240,21 @@
 
             <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
                 <div class="bg-[#FAFDFE] border border-[#D3E2EE] rounded-2xl p-6">
-                    <div class="text-xs font-bold text-[#2CA9CB] mb-2 tabular-nums">01</div>
                     <h3 class="font-bold text-[#0E2F3F] mb-1.5">Подбор и R&amp;D</h3>
                     <p class="text-sm text-slate-600 leading-relaxed">Адаптация действующей рецептуры или разработка новой
                         формулы.</p>
                 </div>
                 <div class="bg-[#FAFDFE] border border-[#D3E2EE] rounded-2xl p-6">
-                    <div class="text-xs font-bold text-[#2CA9CB] mb-2 tabular-nums">02</div>
                     <h3 class="font-bold text-[#0E2F3F] mb-1.5">Тара и дизайн</h3>
                     <p class="text-sm text-slate-600 leading-relaxed">Подбор флаконов, канистр и этикетки под стандарты
                         торговых сетей.</p>
                 </div>
                 <div class="bg-[#FAFDFE] border border-[#D3E2EE] rounded-2xl p-6">
-                    <div class="text-xs font-bold text-[#2CA9CB] mb-2 tabular-nums">03</div>
                     <h3 class="font-bold text-[#0E2F3F] mb-1.5">Сертификация</h3>
                     <p class="text-sm text-slate-600 leading-relaxed">Полное оформление СГР, деклараций и паспортов
                         безопасности MSDS.</p>
                 </div>
                 <div class="bg-[#FAFDFE] border border-[#D3E2EE] rounded-2xl p-6">
-                    <div class="text-xs font-bold text-[#2CA9CB] mb-2 tabular-nums">04</div>
                     <h3 class="font-bold text-[#0E2F3F] mb-1.5">Розлив и отгрузка</h3>
                     <p class="text-sm text-slate-600 leading-relaxed">Производство партии на собственных линиях и доставка
                         по графику.</p>
