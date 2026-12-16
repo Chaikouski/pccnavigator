@@ -44,7 +44,7 @@
     class="bg-[#EEF5FC] text-slate-900 font-sans flex flex-col min-h-screen selection:bg-[#1E88E5]/15 selection:text-[#1565C0]">
 
     @php
-        $isHome = request()->routeIs('home');
+        $isHome = request()->routeIs('home', 'contacts');
     @endphp
 
     {{-- Уменьшающаяся шапка в стиле Winter CMS (цвет #0E2F3F при прокрутке) --}}
@@ -67,7 +67,7 @@
                     производство</a>
                 <a href="{{ route('home') }}#industries"
                     class="hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0">Отрасли</a>
-                <a href="{{ route('home') }}#contacts"
+                <a href="{{ route('contacts') }}"
                     class="hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0">Контакты</a>
             </nav>
 
@@ -111,7 +111,7 @@
                         </a></li>
                     <li><a href="{{ route('home') }}#request" class="hover:text-[#38BDF8] transition-colors">Новости
                         </a></li>
-                    <li><a href="{{ route('home') }}#request" class="hover:text-[#38BDF8] transition-colors">Вакансии
+                    <li><a href="{{ route('home') }}#request" class="hover:text-[#38BDF8] transition-colors">Карьера и вакансии
                         </a></li>
                 </ul>
             </div>

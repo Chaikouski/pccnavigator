@@ -143,3 +143,4 @@ Route::get('/sitemap.xml', function () {
 
     return response($xml, 200, ['Content-Type' => 'application/xml; charset=utf-8']);
 })->name('sitemap');
+Route::view('/contacts', 'contacts')->name('contacts');
