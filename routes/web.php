@@ -40,49 +40,107 @@ Route::post('/leads', function (Request $request) {
     return redirect('/#request')->with('success', 'Спасибо! Ваша заявка принята.');
 })->name('leads.store');
 
-// Главная страница: передаём активные категории из БД
+// Главная страница: передаём активные корневые группы из БД
 Route::get('/', function () {
     $categories = Category::where('is_active', true)
+        ->whereNull('parent_id')
         ->orderBy('sort_order')
         ->get();
 
     return view('welcome', compact('categories'));
 })->name('home');
 
-// Страница каталога с фильтрацией по категории и поиском
+// Страница каталога с двухуровневой иерархией (Группа -> Подгруппы), брендом и поиском
 Route::get('/catalog', function (Request $request) {
-    $categories = Category::where('is_active', true)
+    $groups = Category::where('is_active', true)
+        ->whereNull('parent_id')
+        ->with(['children' => fn ($q) => $q->withCount(['products' => fn ($pq) => $pq->where('is_active', true)])])
+        ->withCount(['products' => fn ($q) => $q->where('is_active', true)])
         ->orderBy('sort_order')
         ->get();
 
-    $query = Product::with('category')->where('is_active', true);
+    $allCategories = Category::where('is_active', true)
+        ->with('parent')
+        ->orderBy('sort_order')
+        ->get();
 
-    if ($request->filled('category')) {
-        $query->whereHas('category', fn ($q) => $q->where('slug', $request->category));
+    $selectedCategory = $request->filled('category')
+        ? $allCategories->firstWhere('slug', $request->category)
+        : null;
+
+    $activeGroup = null;
+    $activeSubgroup = null;
+
+    if ($selectedCategory) {
+        if ($selectedCategory->parent_id) {
+            $activeSubgroup = $selectedCategory;
+            $activeGroup = $groups->firstWhere('id', $selectedCategory->parent_id);
+        } else {
+            $activeGroup = $groups->firstWhere('id', $selectedCategory->id);
+        }
+    }
+
+    $query = Product::with(['category.parent'])->where('is_active', true);
+
+    if ($activeSubgroup) {
+        $query->where('category_id', $activeSubgroup->id);
+    } elseif ($activeGroup) {
+        $categoryIds = collect([$activeGroup->id])
+            ->merge($activeGroup->children->pluck('id'))
+            ->all();
+        $query->whereIn('category_id', $categoryIds);
+    }
+
+    if ($request->filled('brand')) {
+        $query->where('brand', $request->brand);
     }
 
     if ($request->filled('search')) {
         $search = $request->search;
         $query->where(function ($q) use ($search) {
             $q->where('name', 'like', "%{$search}%")
-              ->orWhere('sku', 'like', "%{$search}%")
-              ->orWhere('brand', 'like', "%{$search}%");
+                ->orWhere('sku', 'like', "%{$search}%")
+                ->orWhere('brand', 'like', "%{$search}%")
+                ->orWhere('short_description', 'like', "%{$search}%");
         });
     }
 
+    $brands = Product::where('is_active', true)
+        ->whereNotNull('brand')
+        ->where('brand', '!=', '')
+        ->distinct()
+        ->orderBy('brand')
+        ->pluck('brand');
+
+    $totalProductsCount = Product::where('is_active', true)->count();
     $products = $query->latest()->paginate(12)->withQueryString();
 
-    return view('catalog.index', compact('categories', 'products'));
+    return view('catalog.index', compact(
+        'groups',
+        'allCategories',
+        'activeGroup',
+        'activeSubgroup',
+        'products',
+        'brands',
+        'totalProductsCount'
+    ));
 })->name('catalog');
 
 // Страница отдельного товара
 Route::get('/catalog/{slug}', function (string $slug) {
-    $product = Product::with('category')
+    $product = Product::with(['category.parent'])
         ->where('slug', $slug)
         ->where('is_active', true)
         ->firstOrFail();
 
-    return view('catalog.show', compact('product'));
+    $relatedProducts = Product::with('category')
+        ->where('is_active', true)
+        ->where('category_id', $product->category_id)
+        ->where('id', '!=', $product->id)
+        ->limit(3)
+        ->get();
+
+    return view('catalog.show', compact('product', 'relatedProducts'));
 })->name('product.show');
 
 // Карта сайта (XML Sitemap) для поисковых систем
