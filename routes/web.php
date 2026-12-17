@@ -11,18 +11,61 @@ use Illuminate\Support\Facades\Route;
 
 // Обработка формы заявки с сайта
 Route::post('/leads', function (Request $request) {
+    // 1. Ловушка (honeypot): боты заполняют скрытое поле, люди — нет
+    if ($request->filled('website')) {
+        return $request->wantsJson()
+            ? response()->json(['message' => 'Спасибо! Ваша заявка принята.'])
+            : redirect('/#request')->with('success', 'Спасибо! Ваша заявка принята.');
+    }
+
+    // 2. Проверка зашифрованного токена времени и ответа
+    try {
+        $payload = json_decode(
+            \Illuminate\Support\Facades\Crypt::decryptString((string) $request->input('form_token')),
+            true
+        );
+    } catch (\Throwable $e) {
+        $payload = null;
+    }
+
+    if (!is_array($payload) || empty($payload['ts']) || !isset($payload['sum'])) {
+        return $request->wantsJson()
+            ? response()->json(['message' => 'Обновите страницу и повторите отправку формы.'], 422)
+            : back()->withInput()->withErrors(['antibot_answer' => 'Обновите страницу и повторите отправку.']);
+    }
+
+    // Отправка быстрее 3 секунд или с устаревшей страницы (> 12 ч) — отклоняем
+    $elapsed = time() - (int) $payload['ts'];
+    if ($elapsed < 3 || $elapsed > 43200) {
+        $msg = 'Подождите пару секунд или обновите страницу перед отправкой заявки.';
+        return $request->wantsJson()
+            ? response()->json(['message' => $msg], 422)
+            : back()->withInput()->withErrors(['antibot_answer' => $msg]);
+    }
+
+    if ((int) $request->input('antibot_answer') !== (int) $payload['sum']) {
+        $msg = 'Неверный ответ на проверочный пример.';
+        return $request->wantsJson()
+            ? response()->json(['message' => $msg], 422)
+            : back()->withInput()->withErrors(['antibot_answer' => $msg]);
+    }
+
+    // 3. Валидация полей и фильтрация спам-ссылок
     $validated = $request->validate([
         'type' => 'required|in:b2b,stm',
-        'name' => 'required|string|max:255',
-        'company' => 'nullable|string|max:255',
-        'phone' => 'required|string|max:50',
+        'name' => ['required', 'string', 'max:255', 'not_regex:/(https?:\/\/|www\.)/i'],
+        'company' => ['nullable', 'string', 'max:255', 'not_regex:/(https?:\/\/|www\.)/i'],
+        'phone' => ['required', 'string', 'max:50', function ($attribute, $value, $fail) {
+            if (strlen(preg_replace('/\D+/', '', (string) $value)) < 7) {
+                $fail('Укажите корректный номер телефона.');
+            }
+        }],
         'email' => 'nullable|email|max:255',
         'message' => 'nullable|string|max:2000',
     ]);
 
     $lead = Lead::create($validated);
 
-    // Проверяем настройки уведомлений из админки
     $setting = Setting::first();
     if ($setting && $setting->notify_on_lead && !empty($setting->notification_emails)) {
         $emails = array_filter(array_map('trim', explode(',', $setting->notification_emails)));
@@ -38,7 +81,7 @@ Route::post('/leads', function (Request $request) {
     }
 
     return redirect('/#request')->with('success', 'Спасибо! Ваша заявка принята.');
-})->name('leads.store');
+})->middleware('throttle:5,1')->name('leads.store');
 
 // Главная страница: передаём активные корневые группы из БД
 Route::get('/', function () {

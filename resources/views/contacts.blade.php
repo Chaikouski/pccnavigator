@@ -7,11 +7,11 @@
 @section('content')
     {{-- 1. Заголовок страницы и быстрый доступ (с фоновой обложкой) --}}
     <section class="relative bg-[#0E2F3F] text-white pt-32 pb-16 border-b border-white/10 overflow-hidden">
-        <img src="{{ asset('images/contacts-cover.jpg') }}"
-            alt="" aria-hidden="true"
+        <img src="{{ asset('images/contacts-cover.jpg') }}" alt="" aria-hidden="true"
             class="absolute inset-0 w-full h-full object-cover object-center">
         <div class="pointer-events-none absolute inset-0"
-            style="background: linear-gradient(to bottom, rgba(14, 47, 63, 0.78), rgba(19, 43, 68, 0.58), rgba(14, 47, 63, 0.84));"></div>
+            style="background: linear-gradient(to bottom, rgba(14, 47, 63, 0.78), rgba(19, 43, 68, 0.58), rgba(14, 47, 63, 0.84));">
+        </div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-6">
             <div class="text-xs text-[#9BB7C7] mb-4 flex items-center gap-2">
@@ -28,7 +28,8 @@
                     Контакты и прямая связь с предприятием
                 </h1>
                 <p class="mt-4 text-base sm:text-lg text-[#B8CEDB] leading-relaxed max-w-2xl">
-                    ООО «ПЦЦ Консьюмер Продактс Навигатор» — производитель бытовой, профессиональной химии и ПЭТ-упаковки в составе концерна PCC Consumer Products (Германия).
+                    ООО «ПЦЦ Консьюмер Продактс Навигатор» — производитель бытовой, профессиональной химии и ПЭТ-упаковки в
+                    составе концерна PCC Consumer Products (Германия).
                 </p>
 
                 <div class="mt-8 flex flex-wrap gap-3">
@@ -36,7 +37,8 @@
                         class="inline-flex items-center justify-center rounded-lg bg-[#38BDF8] text-[#0E2F3F] hover:bg-sky-300 px-5 py-3 text-sm font-semibold transition-colors whitespace-nowrap">
                         Направить обращение
                     </a>
-                    <button type="button" onclick="copyText('230003, Республика Беларусь, г. Гродно, Скидельское шоссе, 20А/2', 'Адрес скопирован', this)"
+                    <button type="button"
+                        onclick="copyText('230003, Республика Беларусь, г. Гродно, Скидельское шоссе, 20А/2', 'Адрес скопирован', this)"
                         class="inline-flex items-center justify-center rounded-lg border border-white/20 text-white hover:bg-white/10 px-4 py-3 text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer">
                         Скопировать адрес
                     </button>
@@ -44,7 +46,8 @@
             </div>
 
             {{-- Полоса быстрых контактов (4 колонки) --}}
-            <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 rounded-xl border border-white/15 bg-[#09202C]/70">
+            <div
+                class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 rounded-xl border border-white/15 bg-[#09202C]/70">
                 <div class="p-5">
                     <div class="text-xs text-[#9BB7C7]">Адрес предприятия</div>
                     <div class="mt-1.5 text-sm font-semibold text-white">г. Гродно, Скидельское шоссе, 20А/2</div>
@@ -52,16 +55,19 @@
                 </div>
                 <div class="p-5">
                     <div class="text-xs text-[#9BB7C7]">Приемная и факс</div>
-                    <a href="tel:+375152685331" class="mt-1.5 block text-sm font-semibold text-white hover:text-[#38BDF8] transition-colors tabular-nums">
+                    <a href="tel:+375152685331"
+                        class="mt-1.5 block text-sm font-semibold text-white hover:text-[#38BDF8] transition-colors tabular-nums">
                         +375 (152) 68-53-31
                     </a>
-                    <a href="tel:+375297881275" class="mt-1 block text-xs text-[#9BB7C7] hover:text-white transition-colors tabular-nums">
+                    <a href="tel:+375297881275"
+                        class="mt-1 block text-xs text-[#9BB7C7] hover:text-white transition-colors tabular-nums">
                         +375 (29) 788-12-75
                     </a>
                 </div>
                 <div class="p-5">
                     <div class="text-xs text-[#9BB7C7]">Электронная почта</div>
-                    <a href="mailto:info@navigatorhim.by" class="mt-1.5 block text-sm font-semibold text-[#38BDF8] hover:text-white transition-colors">
+                    <a href="mailto:info@navigatorhim.by"
+                        class="mt-1.5 block text-sm font-semibold text-[#38BDF8] hover:text-white transition-colors">
                         info@navigatorhim.by
                     </a>
                     <div class="mt-1 text-xs text-[#9BB7C7]">Официальная переписка и заявки</div>
@@ -84,7 +90,8 @@
                         Отделы и специалисты
                     </h2>
                     <p class="mt-2 text-base text-slate-600 max-w-2xl">
-                        Свяжитесь напрямую с профильным специалистом по бытовой или промышленной химии, СТМ, закупкам и документообороту.
+                        Свяжитесь напрямую с профильным специалистом по бытовой или промышленной химии, СТМ, закупкам и
+                        документообороту.
                     </p>
                 </div>
 
@@ -96,17 +103,22 @@
             </div>
 
             {{-- Вкладки фильтрации --}}
-            <div class="mt-7 inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-slate-100 p-1.5" role="tablist" aria-label="Фильтр по отделам">
-                <button type="button" data-filter="all" class="filter-tab rounded-lg bg-white px-4 py-2 text-sm font-medium text-slate-900 shadow-xs cursor-pointer">
+            <div class="mt-7 inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-slate-100 p-1.5"
+                role="tablist" aria-label="Фильтр по отделам">
+                <button type="button" data-filter="all"
+                    class="filter-tab rounded-lg bg-white px-4 py-2 text-sm font-medium text-slate-900 shadow-xs cursor-pointer">
                     Все отделы
                 </button>
-                <button type="button" data-filter="commercial" class="filter-tab rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 cursor-pointer">
+                <button type="button" data-filter="commercial"
+                    class="filter-tab rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 cursor-pointer">
                     Коммерческий отдел
                 </button>
-                <button type="button" data-filter="management" class="filter-tab rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 cursor-pointer">
+                <button type="button" data-filter="management"
+                    class="filter-tab rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 cursor-pointer">
                     Руководство и приемная
                 </button>
-                <button type="button" data-filter="finance_legal" class="filter-tab rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 cursor-pointer">
+                <button type="button" data-filter="finance_legal"
+                    class="filter-tab rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 cursor-pointer">
                     Бухгалтерия и право
                 </button>
             </div>
@@ -232,7 +244,8 @@
                                         class="text-sm font-medium text-sky-700 hover:text-sky-800 hover:underline">
                                         {{ $person['email'] }}
                                     </a>
-                                    {{-- <button type="button" onclick="copyText('{{ $person['email'] }}', 'Email скопирован', this)"
+                                    {{-- <button type="button"
+                                        onclick="copyText('{{ $person['email'] }}', 'Email скопирован', this)"
                                         class="text-xs font-medium text-slate-500 hover:text-slate-900 px-2.5 py-1 rounded hover:bg-slate-100 transition-colors cursor-pointer">
                                         Копировать
                                     </button> --}}
@@ -267,7 +280,8 @@
                         Расположение и проезд
                     </h2>
                     <p class="mt-2 text-base text-slate-600 leading-relaxed">
-                        Предприятие расположено в г. Гродно на Скидельском шоссе, 20А/2 с удобным подъездом со стороны трассы М6.
+                        Предприятие расположено в г. Гродно на Скидельском шоссе, 20А/2 с удобным подъездом со стороны
+                        трассы М6.
                     </p>
 
                     <div class="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5">
@@ -292,7 +306,8 @@
                 <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-5">
                     <h3 class="text-sm font-semibold text-slate-900">Розничная продажа для физических лиц</h3>
                     <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
-                        На территории предприятия по адресу г. Гродно, Скидельское шоссе, 20А/2 осуществляется розничная продажа продукции физическим лицам за наличный расчет (Пн–Пт: 08:45–17:15).
+                        На территории предприятия по адресу г. Гродно, Скидельское шоссе, 20А/2 осуществляется розничная
+                        продажа продукции физическим лицам за наличный расчет (Пн–Пт: 08:45–17:15).
                     </p>
                 </div>
             </div>
@@ -313,8 +328,10 @@
 
                         <dl class="mt-6 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
                             <div class="grid sm:grid-cols-12 gap-1 sm:gap-4 px-5 py-3.5">
-                                <dt class="sm:col-span-4 text-xs sm:text-sm font-medium text-slate-500">Полное наименование</dt>
-                                <dd class="sm:col-span-8 text-sm font-medium text-slate-900">ООО «ПЦЦ Консьюмер Продактс Навигатор»</dd>
+                                <dt class="sm:col-span-4 text-xs sm:text-sm font-medium text-slate-500">Полное наименование
+                                </dt>
+                                <dd class="sm:col-span-8 text-sm font-medium text-slate-900">ООО «ПЦЦ Консьюмер Продактс
+                                    Навигатор»</dd>
                             </div>
                             <div class="grid sm:grid-cols-12 gap-1 sm:gap-4 px-5 py-3.5">
                                 <dt class="sm:col-span-4 text-xs sm:text-sm font-medium text-slate-500">УНП</dt>
@@ -322,19 +339,24 @@
                             </div>
                             <div class="grid sm:grid-cols-12 gap-1 sm:gap-4 px-5 py-3.5">
                                 <dt class="sm:col-span-4 text-xs sm:text-sm font-medium text-slate-500">Адрес</dt>
-                                <dd class="sm:col-span-8 text-sm font-medium text-slate-900">230003, Республика Беларусь, г. Гродно, Скидельское шоссе, 20А/2</dd>
+                                <dd class="sm:col-span-8 text-sm font-medium text-slate-900">230003, Республика Беларусь, г.
+                                    Гродно, Скидельское шоссе, 20А/2</dd>
                             </div>
                             <div class="grid sm:grid-cols-12 gap-1 sm:gap-4 px-5 py-3.5">
                                 <dt class="sm:col-span-4 text-xs sm:text-sm font-medium text-slate-500">Тел. / факс</dt>
-                                <dd class="sm:col-span-8 text-sm font-medium text-slate-900 tabular-nums">+375 (152) 68-53-31 · +375 (152) 96-99-89</dd>
+                                <dd class="sm:col-span-8 text-sm font-medium text-slate-900 tabular-nums">+375 (152)
+                                    68-53-31 · +375 (152) 96-99-89</dd>
                             </div>
                             <div class="grid sm:grid-cols-12 gap-1 sm:gap-4 px-5 py-3.5">
                                 <dt class="sm:col-span-4 text-xs sm:text-sm font-medium text-slate-500">Мобильный</dt>
-                                <dd class="sm:col-span-8 text-sm font-medium text-slate-900 tabular-nums">+375 (29) 788-12-75</dd>
+                                <dd class="sm:col-span-8 text-sm font-medium text-slate-900 tabular-nums">+375 (29)
+                                    788-12-75</dd>
                             </div>
                             <div class="grid sm:grid-cols-12 gap-1 sm:gap-4 px-5 py-3.5">
-                                <dt class="sm:col-span-4 text-xs sm:text-sm font-medium text-slate-500">Электронная почта</dt>
-                                <dd class="sm:col-span-8 text-sm font-medium text-slate-900">info@navigatorhim.by · pccnavigator@pcc.eu</dd>
+                                <dt class="sm:col-span-4 text-xs sm:text-sm font-medium text-slate-500">Электронная почта
+                                </dt>
+                                <dd class="sm:col-span-8 text-sm font-medium text-slate-900">info@navigatorhim.by ·
+                                    pccnavigator@pcc.eu</dd>
                             </div>
                         </dl>
                     </div>
@@ -349,14 +371,17 @@
             <div class="lg:col-span-5">
                 <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Направить обращение</h2>
                 <p class="mt-3 text-base text-slate-600 leading-relaxed">
-                    Оставьте заявку на оптовую поставку или контрактное производство (СТМ) — обращение попадет в систему обработки заявок предприятия.
+                    Оставьте заявку на оптовую поставку или контрактное производство (СТМ) — обращение попадет в систему
+                    обработки заявок предприятия.
                 </p>
                 <div class="mt-6 rounded-xl border border-slate-200 bg-white p-5">
                     <div class="text-xs font-medium text-slate-500">Прямая связь с приемной</div>
-                    <a href="tel:+375152685331" class="mt-1 block text-base font-semibold text-slate-900 hover:text-sky-700 tabular-nums">
+                    <a href="tel:+375152685331"
+                        class="mt-1 block text-base font-semibold text-slate-900 hover:text-sky-700 tabular-nums">
                         +375 (152) 68-53-31
                     </a>
-                    <a href="mailto:info@navigatorhim.by" class="mt-1 block text-sm font-medium text-sky-700 hover:underline">
+                    <a href="mailto:info@navigatorhim.by"
+                        class="mt-1 block text-sm font-medium text-sky-700 hover:underline">
                         info@navigatorhim.by
                     </a>
                 </div>
@@ -371,13 +396,15 @@
                         <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-1">
                             <label class="cursor-pointer">
                                 <input type="radio" name="type" value="b2b" checked class="sr-only peer">
-                                <span class="block rounded-md px-4 py-1.5 text-sm font-medium text-slate-600 peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-xs">
+                                <span
+                                    class="block rounded-md px-4 py-1.5 text-sm font-medium text-slate-600 peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-xs">
                                     Опт / B2B
                                 </span>
                             </label>
                             <label class="cursor-pointer">
                                 <input type="radio" name="type" value="stm" class="sr-only peer">
-                                <span class="block rounded-md px-4 py-1.5 text-sm font-medium text-slate-600 peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-xs">
+                                <span
+                                    class="block rounded-md px-4 py-1.5 text-sm font-medium text-slate-600 peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-xs">
                                     Контрактное производство (СТМ)
                                 </span>
                             </label>
@@ -416,7 +443,7 @@
                             placeholder="Укажите интересующую продукцию или вопрос для специалиста..."
                             class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-sky-600 focus:outline-none"></textarea>
                     </div>
-
+                    <x-antibot-fields />
                     <button type="submit"
                         class="inline-flex items-center justify-center rounded-lg bg-[#0E2F3F] hover:bg-[#132B44] text-white px-6 py-3 text-sm font-semibold transition-colors cursor-pointer">
                         Отправить заявку
@@ -428,153 +455,153 @@
 @endsection
 
 @push('scripts')
-<script>
-    function fallbackCopy(text) {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.top = '-9999px';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.focus();
-        textarea.select();
-        let ok = false;
-        try {
-            ok = document.execCommand('copy');
-        } catch (e) {
-            ok = false;
-        }
-        document.body.removeChild(textarea);
-        return ok;
-    }
-
-    function markCopied(buttonEl, label) {
-        if (buttonEl) {
-            if (!buttonEl.dataset.originalText) {
-                buttonEl.dataset.originalText = buttonEl.textContent.trim();
+    <script>
+        function fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.top = '-9999px';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            let ok = false;
+            try {
+                ok = document.execCommand('copy');
+            } catch (e) {
+                ok = false;
             }
-            const copiedClass = buttonEl.classList.contains('text-white')
-                ? 'text-emerald-300'
-                : 'text-emerald-700';
-            buttonEl.textContent = 'Скопировано';
-            buttonEl.classList.add(copiedClass);
-            clearTimeout(buttonEl._copyTimer);
-            buttonEl._copyTimer = setTimeout(function () {
-                buttonEl.textContent = buttonEl.dataset.originalText;
-                buttonEl.classList.remove(copiedClass);
-            }, 2000);
+            document.body.removeChild(textarea);
+            return ok;
         }
-        if (typeof showToast === 'function') {
-            showToast('Скопировано', label || 'Текст скопирован в буфер обмена');
-        }
-    }
 
-    function copyText(text, label, buttonEl) {
-        if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(text).then(function () {
-                markCopied(buttonEl, label);
-            }).catch(function () {
-                if (fallbackCopy(text)) {
+        function markCopied(buttonEl, label) {
+            if (buttonEl) {
+                if (!buttonEl.dataset.originalText) {
+                    buttonEl.dataset.originalText = buttonEl.textContent.trim();
+                }
+                const copiedClass = buttonEl.classList.contains('text-white')
+                    ? 'text-emerald-300'
+                    : 'text-emerald-700';
+                buttonEl.textContent = 'Скопировано';
+                buttonEl.classList.add(copiedClass);
+                clearTimeout(buttonEl._copyTimer);
+                buttonEl._copyTimer = setTimeout(function () {
+                    buttonEl.textContent = buttonEl.dataset.originalText;
+                    buttonEl.classList.remove(copiedClass);
+                }, 2000);
+            }
+            if (typeof showToast === 'function') {
+                showToast('Скопировано', label || 'Текст скопирован в буфер обмена');
+            }
+        }
+
+        function copyText(text, label, buttonEl) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(function () {
                     markCopied(buttonEl, label);
-                }
-            });
-            return;
-        }
+                }).catch(function () {
+                    if (fallbackCopy(text)) {
+                        markCopied(buttonEl, label);
+                    }
+                });
+                return;
+            }
 
-        if (fallbackCopy(text)) {
-            markCopied(buttonEl, label);
-        }
-    }
-
-    function copyRequisites(buttonEl) {
-        const text = [
-            'ООО «ПЦЦ Консьюмер Продактс Навигатор»',
-            'УНП: 500523189',
-            'Адрес: 230003, Республика Беларусь, г. Гродно, Скидельское шоссе, 20А/2',
-            'Тел./факс: +375 (152) 68-53-31, +375 (152) 96-99-89',
-            'Моб.: +375 (29) 788-12-75',
-            'Email: info@navigatorhim.by'
-        ].join('\n');
-        copyText(text, 'Реквизиты компании скопированы', buttonEl);
-    }
-
-    (function () {
-        let activeFilter = 'all';
-        const searchInput = document.getElementById('contacts-search');
-        const cards = Array.from(document.querySelectorAll('.contact-card'));
-        const tabs = Array.from(document.querySelectorAll('.filter-tab'));
-        const emptyBox = document.getElementById('contacts-empty');
-
-        function applyFilters() {
-            const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-            let visible = 0;
-
-            cards.forEach(function (card) {
-                const matchCat = activeFilter === 'all' || card.dataset.category === activeFilter;
-                const matchQuery = !q || (card.dataset.search || '').includes(q);
-                const show = matchCat && matchQuery;
-                card.classList.toggle('hidden', !show);
-                if (show) visible++;
-            });
-
-            if (emptyBox) {
-                emptyBox.classList.toggle('hidden', visible > 0);
+            if (fallbackCopy(text)) {
+                markCopied(buttonEl, label);
             }
         }
 
-        tabs.forEach(function (tab) {
-            tab.addEventListener('click', function () {
-                activeFilter = tab.dataset.filter;
-                tabs.forEach(function (t) {
-                    const isSelected = t === tab;
-                    t.classList.toggle('bg-white', isSelected);
-                    t.classList.toggle('text-slate-900', isSelected);
-                    t.classList.toggle('shadow-xs', isSelected);
-                    t.classList.toggle('text-slate-600', !isSelected);
+        function copyRequisites(buttonEl) {
+            const text = [
+                'ООО «ПЦЦ Консьюмер Продактс Навигатор»',
+                'УНП: 500523189',
+                'Адрес: 230003, Республика Беларусь, г. Гродно, Скидельское шоссе, 20А/2',
+                'Тел./факс: +375 (152) 68-53-31, +375 (152) 96-99-89',
+                'Моб.: +375 (29) 788-12-75',
+                'Email: info@navigatorhim.by'
+            ].join('\n');
+            copyText(text, 'Реквизиты компании скопированы', buttonEl);
+        }
+
+        (function () {
+            let activeFilter = 'all';
+            const searchInput = document.getElementById('contacts-search');
+            const cards = Array.from(document.querySelectorAll('.contact-card'));
+            const tabs = Array.from(document.querySelectorAll('.filter-tab'));
+            const emptyBox = document.getElementById('contacts-empty');
+
+            function applyFilters() {
+                const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+                let visible = 0;
+
+                cards.forEach(function (card) {
+                    const matchCat = activeFilter === 'all' || card.dataset.category === activeFilter;
+                    const matchQuery = !q || (card.dataset.search || '').includes(q);
+                    const show = matchCat && matchQuery;
+                    card.classList.toggle('hidden', !show);
+                    if (show) visible++;
                 });
-                applyFilters();
-            });
-        });
 
-        if (searchInput) {
-            searchInput.addEventListener('input', applyFilters);
-        }
-
-        window.resetContactFilters = function () {
-            activeFilter = 'all';
-            if (searchInput) searchInput.value = '';
-            tabs[0]?.click();
-        };
-
-        const form = document.getElementById('contact-lead-form');
-        if (form) {
-            form.addEventListener('submit', async function (e) {
-                e.preventDefault();
-                try {
-                    const response = await fetch(form.action, {
-                        method: 'POST',
-                        headers: {
-                            'Accept': 'application/json',
-                            'X-Requested-With': 'XMLHttpRequest'
-                        },
-                        body: new FormData(form)
-                    });
-                    const data = await response.json();
-                    if (!response.ok) {
-                        const firstError = data.errors ? Object.values(data.errors)[0][0] : 'Проверьте заполнение обязательных полей.';
-                        if (typeof showToast === 'function') showToast('Ошибка', firstError, true);
-                        return;
-                    }
-                    form.reset();
-                    if (typeof showToast === 'function') {
-                        showToast('Заявка отправлена', data.message || 'Менеджер свяжется с вами в ближайшее время.');
-                    }
-                } catch (err) {
-                    form.submit();
+                if (emptyBox) {
+                    emptyBox.classList.toggle('hidden', visible > 0);
                 }
+            }
+
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    activeFilter = tab.dataset.filter;
+                    tabs.forEach(function (t) {
+                        const isSelected = t === tab;
+                        t.classList.toggle('bg-white', isSelected);
+                        t.classList.toggle('text-slate-900', isSelected);
+                        t.classList.toggle('shadow-xs', isSelected);
+                        t.classList.toggle('text-slate-600', !isSelected);
+                    });
+                    applyFilters();
+                });
             });
-        }
-    })();
-</script>
+
+            if (searchInput) {
+                searchInput.addEventListener('input', applyFilters);
+            }
+
+            window.resetContactFilters = function () {
+                activeFilter = 'all';
+                if (searchInput) searchInput.value = '';
+                tabs[0]?.click();
+            };
+
+            const form = document.getElementById('contact-lead-form');
+            if (form) {
+                form.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+                    try {
+                        const response = await fetch(form.action, {
+                            method: 'POST',
+                            headers: {
+                                'Accept': 'application/json',
+                                'X-Requested-With': 'XMLHttpRequest'
+                            },
+                            body: new FormData(form)
+                        });
+                        const data = await response.json();
+                        if (!response.ok) {
+                            const firstError = data.errors ? Object.values(data.errors)[0][0] : 'Проверьте заполнение обязательных полей.';
+                            if (typeof showToast === 'function') showToast('Ошибка', firstError, true);
+                            return;
+                        }
+                        form.reset();
+                        if (typeof showToast === 'function') {
+                            showToast('Заявка отправлена', data.message || 'Менеджер свяжется с вами в ближайшее время.');
+                        }
+                    } catch (err) {
+                        form.submit();
+                    }
+                });
+            }
+        })();
+    </script>
 @endpush

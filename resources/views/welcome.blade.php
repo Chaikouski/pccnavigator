@@ -4,38 +4,39 @@
 @section('canonical', route('home'))
 
 @push('head')
-@php
-    $homeSchema = [
-        '@context' => 'https://schema.org',
-        '@graph' => [
-            [
-                '@type' => 'Organization',
-                'name' => 'PCC Consumer Products Navigator',
-                'url' => route('home'),
-                'logo' => asset('images/pcc-logo-full.png'),
-                'email' => 'info@navigatorhim.by',
-                'address' => [
-                    '@type' => 'PostalAddress',
-                    'streetAddress' => 'Скидельское шоссе, 20A/2',
-                    'addressLocality' => 'Гродно',
-                    'postalCode' => '230003',
-                    'addressCountry' => 'BY',
+    @php
+        $homeSchema = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'Organization',
+                    'name' => 'PCC Consumer Products Navigator',
+                    'url' => route('home'),
+                    'logo' => asset('images/pcc-logo-full.png'),
+                    'email' => 'info@navigatorhim.by',
+                    'address' => [
+                        '@type' => 'PostalAddress',
+                        'streetAddress' => 'Скидельское шоссе, 20A/2',
+                        'addressLocality' => 'Гродно',
+                        'postalCode' => '230003',
+                        'addressCountry' => 'BY',
+                    ],
+                ],
+                [
+                    '@type' => 'WebSite',
+                    'name' => 'PCC Navigator',
+                    'url' => route('home'),
+                    'potentialAction' => [
+                        '@type' => 'SearchAction',
+                        'target' => route('catalog') . '?search={search_term_string}',
+                        'query-input' => 'required name=search_term_string',
+                    ],
                 ],
             ],
-            [
-                '@type' => 'WebSite',
-                'name' => 'PCC Navigator',
-                'url' => route('home'),
-                'potentialAction' => [
-                    '@type' => 'SearchAction',
-                    'target' => route('catalog') . '?search={search_term_string}',
-                    'query-input' => 'required name=search_term_string',
-                ],
-            ],
-        ],
-    ];
-@endphp
-<script type="application/ld+json">{!! json_encode($homeSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+        ];
+    @endphp
+    <script
+        type="application/ld+json">{!! json_encode($homeSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
 @endpush
 
 @section('content')
@@ -80,25 +81,29 @@
                         </div>
                         <div class="grid grid-cols-2 gap-3.5">
                             <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                                {{-- <span class="block text-[11px] font-medium text-[#38BDF8] tabular-nums mb-1.5">01</span> --}}
+                                {{-- <span
+                                    class="block text-[11px] font-medium text-[#38BDF8] tabular-nums mb-1.5">01</span> --}}
                                 <div class="text-[15px] font-medium text-white leading-snug">R&amp;D Лаборатория</div>
                                 <p class="text-[13px] text-[#C8DCE8] mt-1.5 leading-relaxed">Разработка и адаптация формул
                                     под ТЗ</p>
                             </div>
                             <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                                {{-- <span class="block text-[11px] font-medium text-[#38BDF8] tabular-nums mb-1.5">02</span> --}}
+                                {{-- <span
+                                    class="block text-[11px] font-medium text-[#38BDF8] tabular-nums mb-1.5">02</span> --}}
                                 <div class="text-[15px] font-medium text-white leading-snug">Контроль сырья</div>
                                 <p class="text-[13px] text-[#C8DCE8] mt-1.5 leading-relaxed">Паспорта качества на каждую
                                     партию</p>
                             </div>
                             <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                                {{-- <span class="block text-[11px] font-medium text-[#38BDF8] tabular-nums mb-1.5">03</span> --}}
+                                {{-- <span
+                                    class="block text-[11px] font-medium text-[#38BDF8] tabular-nums mb-1.5">03</span> --}}
                                 <div class="text-[15px] font-medium text-white leading-snug">Гибкая тара</div>
                                 <p class="text-[13px] text-[#C8DCE8] mt-1.5 leading-relaxed">От флаконов 500 мл до еврокубов
                                     1000 л</p>
                             </div>
                             <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                                {{-- <span class="block text-[11px] font-medium text-[#38BDF8] tabular-nums mb-1.5">04</span> --}}
+                                {{-- <span
+                                    class="block text-[11px] font-medium text-[#38BDF8] tabular-nums mb-1.5">04</span> --}}
                                 <div class="text-[15px] font-medium text-white leading-snug">Документация</div>
                                 <p class="text-[13px] text-[#C8DCE8] mt-1.5 leading-relaxed">Полные пакеты MSDS и TDS в
                                     каталоге</p>
@@ -369,7 +374,7 @@
                                 placeholder="Укажите интересующие позиции, ориентировочный объём партии или пожелания по СТМ..."
                                 class="w-full bg-white border border-[#C7D9EB] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#2CA9CB]"></textarea>
                         </div>
-
+                        <x-antibot-fields />
                         <button type="submit"
                             class="w-full sm:w-auto bg-[#2CA9CB] hover:bg-[#2393B3] text-white px-8 py-3.5 rounded-lg font-semibold text-sm transition-colors cursor-pointer">
                             Отправить заявку

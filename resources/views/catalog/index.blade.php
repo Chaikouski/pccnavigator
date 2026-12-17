@@ -52,7 +52,8 @@
 @section('canonical', $catalogCanonical)
 
 @push('head')
-    <script type="application/ld+json">{!! json_encode($catalogSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+    <script
+        type="application/ld+json">{!! json_encode($catalogSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
 @endpush
 
 @section('content')
@@ -77,7 +78,8 @@
                     <div class="text-xs text-[#9BB7C7] mb-3 flex flex-wrap items-center gap-2">
                         <a href="{{ route('home') }}" class="hover:text-white transition-colors">Главная</a>
                         <span aria-hidden="true">/</span>
-                        <a href="{{ route('catalog') }}" class="{{ !$currentCategory ? 'text-[#38BDF8] font-medium' : 'hover:text-white transition-colors' }}">
+                        <a href="{{ route('catalog') }}"
+                            class="{{ !$currentCategory ? 'text-[#38BDF8] font-medium' : 'hover:text-white transition-colors' }}">
                             Каталог продукции
                         </a>
                         @if($activeGroup)
@@ -105,23 +107,26 @@
 
                     <p class="text-[#C8DCE8] text-sm sm:text-base leading-relaxed mt-3 max-w-2xl">
                         {{ $currentCategory && $currentCategory->description
-                            ? $currentCategory->description
-                            : 'Бытовая и профессиональная химия, автохимия, косметика и гигиена от производителя с паспортами безопасности MSDS и TDS.' }}
+        ? $currentCategory->description
+        : 'Бытовая и профессиональная химия, автохимия, косметика и гигиена от производителя с паспортами безопасности MSDS и TDS.' }}
                     </p>
                 </div>
 
                 <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
                     <button type="button" onclick="openPackagingModal()"
                         class="inline-flex items-center gap-2 bg-[#143B4E] hover:bg-[#194A62] border border-white/15 text-white px-4 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer whitespace-nowrap">
-                        <svg class="w-4 h-4 text-[#38BDF8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="m21 16-9 5-9-5m18-8-9 5-9-5m18 0-9-5-9 5m18 0v8l-9 5-9-5V8" />
+                        <svg class="w-4 h-4 text-[#38BDF8]" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="m21 16-9 5-9-5m18-8-9 5-9-5m18 0-9-5-9 5m18 0v8l-9 5-9-5V8" />
                         </svg>
                         Справочник тары
                     </button>
                     <button type="button" onclick="openQuoteDrawer()"
                         class="inline-flex items-center gap-2 bg-[#2CA9CB] hover:bg-[#38BDF8] hover:text-[#0E2F3F] text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9h6m-6 4h4" />
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9h6m-6 4h4" />
                         </svg>
                         Запрос КП <span id="hero-quote-count" class="font-mono"></span>
                     </button>
@@ -130,11 +135,13 @@
 
             <div class="mt-8 pt-7 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 gap-6">
                 <div>
-                    <div class="text-xl sm:text-2xl font-extrabold text-white tabular-nums">{{ $groups->count() }} групп</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-white tabular-nums">{{ $groups->count() }} групп
+                    </div>
                     <div class="text-xs text-[#9BB7C7] mt-1">направлений и подгрупп</div>
                 </div>
                 <div>
-                    <div class="text-xl sm:text-2xl font-extrabold text-[#38BDF8] tabular-nums">{{ $totalProductsCount }} позиций</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-[#38BDF8] tabular-nums">{{ $totalProductsCount }}
+                        позиций</div>
                     <div class="text-xs text-[#9BB7C7] mt-1">опубликовано в каталоге</div>
                 </div>
                 <div>
@@ -205,7 +212,8 @@
 
         <main class="relative max-w-7xl mx-auto px-6 py-10">
             @if($activeSubgroup)
-                <div class="mb-6 bg-white border border-[#D3E2EE] rounded-xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div
+                    class="mb-6 bg-white border border-[#D3E2EE] rounded-xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <div class="text-xs text-slate-500 mb-0.5">{{ $activeGroup?->name }}</div>
                         <h2 class="font-bold text-lg text-[#0E2F3F]">{{ $activeSubgroup->name }}</h2>
@@ -222,7 +230,8 @@
 
             <div class="flex flex-col lg:flex-row gap-8 items-start">
                 {{-- ЛЕВАЯ ПАНЕЛЬ ФИЛЬТРОВ --}}
-                <aside class="w-full lg:w-72 shrink-0 bg-white border border-[#D3E2EE] rounded-2xl p-5 space-y-6 lg:sticky lg:top-24">
+                <aside
+                    class="w-full lg:w-72 shrink-0 bg-white border border-[#D3E2EE] rounded-2xl p-5 space-y-6 lg:sticky lg:top-24">
                     <div class="flex items-center justify-between">
                         <span class="font-bold text-sm text-[#0E2F3F]">Параметры подбора</span>
                         @if(request()->hasAny(['category', 'search', 'brand']))
@@ -296,7 +305,8 @@
                                 <button type="button" onclick="filterByChemClass('{{ $opt['key'] }}')"
                                     data-chem-btn="{{ $opt['key'] }}"
                                     class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer {{ $opt['key'] === 'all' ? 'bg-[#0E2F3F] text-white' : 'bg-[#F8FBFE] text-slate-700 hover:bg-[#EEF5FC]' }}">
-                                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: {{ $opt['dot'] }};" aria-hidden="true"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: {{ $opt['dot'] }};"
+                                        aria-hidden="true"></span>
                                     <span>{{ $opt['label'] }}</span>
                                 </button>
                             @endforeach
@@ -324,7 +334,8 @@
                                                 <a href="{{ route('catalog', ['category' => $sub->slug]) }}"
                                                     class="flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs transition {{ $activeSubgroup && $activeSubgroup->id === $sub->id ? 'bg-[#0E2F3F] text-white font-medium' : 'text-slate-600 hover:text-[#0E2F3F] hover:bg-[#F8FBFE]' }}">
                                                     <span class="truncate">{{ $sub->name }}</span>
-                                                    <span class="font-mono text-[10px] opacity-75 tabular-nums ml-1.5">{{ $sub->products_count }}</span>
+                                                    <span
+                                                        class="font-mono text-[10px] opacity-75 tabular-nums ml-1.5">{{ $sub->products_count }}</span>
                                                 </a>
                                             @endforeach
                                         </div>
@@ -339,7 +350,8 @@
                 <div class="flex-1 min-w-0 w-full">
                     <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                         <div class="text-sm text-slate-600">
-                            Найдено позиций: <span id="visible-products-count" class="font-mono font-bold text-[#0E2F3F] tabular-nums">{{ $products->total() }}</span>
+                            Найдено позиций: <span id="visible-products-count"
+                                class="font-mono font-bold text-[#0E2F3F] tabular-nums">{{ $products->total() }}</span>
                         </div>
 
                         <div class="flex items-center gap-3">
@@ -403,19 +415,29 @@
                                                 $prodName = mb_strtolower((string) $product->name);
 
                                                 if (str_contains($envRaw, 'нук') || str_contains($envRaw, 'пероксид') || str_contains($envRaw, 'надуксус') || str_contains($envRaw, 'надмолоч') || str_contains($prodName, 'нук')) {
-                                                    $chemKey = 'peroxide'; $bandHex = '#BE123C'; $textHex = '#9F1239';
+                                                    $chemKey = 'peroxide';
+                                                    $bandHex = '#BE123C';
+                                                    $textHex = '#9F1239';
                                                     $envLabel = $specs['Характер среды'] ?? 'Пероксид / НУК';
                                                 } elseif (str_contains($envRaw, 'кислот') && !str_contains($envRaw, 'нейтрал')) {
-                                                    $chemKey = 'acid'; $bandHex = '#C81E1E'; $textHex = '#B91C1C';
+                                                    $chemKey = 'acid';
+                                                    $bandHex = '#C81E1E';
+                                                    $textHex = '#B91C1C';
                                                     $envLabel = $specs['Характер среды'] ?? 'Кислотное';
                                                 } elseif (str_contains($envRaw, 'до доения') || str_contains($envRaw, 'преддоил') || str_contains($prodName, 'мв-н') || str_contains($prodName, 'мв-старт')) {
-                                                    $chemKey = 'agro-pre'; $bandHex = '#D97706'; $textHex = '#B45309';
+                                                    $chemKey = 'agro-pre';
+                                                    $bandHex = '#D97706';
+                                                    $textHex = '#B45309';
                                                     $envLabel = $specs['Характер среды'] ?? 'Средство до доения';
                                                 } elseif (str_contains($envRaw, 'нейтрал') || str_contains($catSlug, 'hygiene') || str_contains($catName, 'гигиена') || str_contains($prodName, 'flomie') || str_contains($prodName, 'savanti') || str_contains($prodName, 'антисептик') || str_contains($prodName, 'no frost')) {
-                                                    $chemKey = 'neutral'; $bandHex = '#15803D'; $textHex = '#15803D';
+                                                    $chemKey = 'neutral';
+                                                    $bandHex = '#15803D';
+                                                    $textHex = '#15803D';
                                                     $envLabel = $specs['Характер среды'] ?? 'Нейтральное';
                                                 } else {
-                                                    $chemKey = 'alkaline'; $bandHex = '#0284C7'; $textHex = '#0369A1';
+                                                    $chemKey = 'alkaline';
+                                                    $bandHex = '#0284C7';
+                                                    $textHex = '#0369A1';
                                                     $envLabel = $specs['Характер среды'] ?? 'Щелочное';
                                                 }
 
@@ -439,14 +461,16 @@
                                                     'url' => route('product.show', $product->slug),
                                                 ];
                                             @endphp
-                                            <tr class="hover:bg-[#F4F8FC] transition-colors" data-product-item data-chem-class="{{ $chemKey }}">
+                                            <tr class="hover:bg-[#F4F8FC] transition-colors" data-product-item
+                                                data-chem-class="{{ $chemKey }}">
                                                 <td class="py-3.5 px-4">
                                                     <a href="{{ route('product.show', $product->slug) }}"
                                                         class="font-bold text-[#0E2F3F] hover:text-[#0284C7] transition block">
                                                         {{ $product->name }}
                                                     </a>
                                                     <div class="text-xs text-slate-500 mt-0.5">
-                                                        {{ $product->brand ?: 'PCC' }}@if($product->sku) · <span class="font-mono">{{ $product->sku }}</span>@endif
+                                                        {{ $product->brand ?: 'PCC' }}@if($product->sku) · <span
+                                                        class="font-mono">{{ $product->sku }}</span>@endif
                                                     </div>
                                                 </td>
                                                 <td class="py-3.5 px-4 text-xs text-slate-700">
@@ -454,7 +478,8 @@
                                                 </td>
                                                 <td class="py-3.5 px-4 text-xs font-medium" style="color: {{ $textHex }};">
                                                     <span class="inline-flex items-center gap-1.5">
-                                                        <span class="w-2 h-2 rounded-full shrink-0" style="background-color: {{ $bandHex }};"></span>
+                                                        <span class="w-2 h-2 rounded-full shrink-0"
+                                                            style="background-color: {{ $bandHex }};"></span>
                                                         {{ $envLabel }}
                                                     </span>
                                                 </td>
@@ -464,7 +489,8 @@
                                                 <td class="py-3.5 px-4 text-xs font-mono text-slate-700 tabular-nums">
                                                     {{ $specs['Рабочая концентрация'] ?? '—' }}
                                                 </td>
-                                                <td class="py-3.5 px-4 text-xs font-mono text-slate-600">{{ $product->packaging ?: '—' }}</td>
+                                                <td class="py-3.5 px-4 text-xs font-mono text-slate-600">
+                                                    {{ $product->packaging ?: '—' }}</td>
                                                 <td class="py-3.5 px-4 text-right whitespace-nowrap">
                                                     <div class="inline-flex items-center gap-1.5">
                                                         @if($product->msds_file)
@@ -501,19 +527,29 @@
                                     $prodName = mb_strtolower((string) $product->name);
 
                                     if (str_contains($envRaw, 'нук') || str_contains($envRaw, 'пероксид') || str_contains($envRaw, 'надуксус') || str_contains($envRaw, 'надмолоч') || str_contains($prodName, 'нук')) {
-                                        $chemKey = 'peroxide'; $bandHex = '#BE123C'; $textHex = '#9F1239';
+                                        $chemKey = 'peroxide';
+                                        $bandHex = '#BE123C';
+                                        $textHex = '#9F1239';
                                         $envLabel = $specs['Характер среды'] ?? 'Пероксид / НУК';
                                     } elseif (str_contains($envRaw, 'кислот') && !str_contains($envRaw, 'нейтрал')) {
-                                        $chemKey = 'acid'; $bandHex = '#C81E1E'; $textHex = '#B91C1C';
+                                        $chemKey = 'acid';
+                                        $bandHex = '#C81E1E';
+                                        $textHex = '#B91C1C';
                                         $envLabel = $specs['Характер среды'] ?? 'Кислотное';
                                     } elseif (str_contains($envRaw, 'до доения') || str_contains($envRaw, 'преддоил') || str_contains($prodName, 'мв-н') || str_contains($prodName, 'мв-старт')) {
-                                        $chemKey = 'agro-pre'; $bandHex = '#D97706'; $textHex = '#B45309';
+                                        $chemKey = 'agro-pre';
+                                        $bandHex = '#D97706';
+                                        $textHex = '#B45309';
                                         $envLabel = $specs['Характер среды'] ?? 'Средство до доения';
                                     } elseif (str_contains($envRaw, 'нейтрал') || str_contains($catSlug, 'hygiene') || str_contains($catName, 'гигиена') || str_contains($prodName, 'flomie') || str_contains($prodName, 'savanti') || str_contains($prodName, 'антисептик') || str_contains($prodName, 'no frost')) {
-                                        $chemKey = 'neutral'; $bandHex = '#15803D'; $textHex = '#15803D';
+                                        $chemKey = 'neutral';
+                                        $bandHex = '#15803D';
+                                        $textHex = '#15803D';
                                         $envLabel = $specs['Характер среды'] ?? 'Нейтральное';
                                     } else {
-                                        $chemKey = 'alkaline'; $bandHex = '#0284C7'; $textHex = '#0369A1';
+                                        $chemKey = 'alkaline';
+                                        $bandHex = '#0284C7';
+                                        $textHex = '#0369A1';
                                         $envLabel = $specs['Характер среды'] ?? 'Щелочное';
                                     }
 
@@ -555,15 +591,19 @@
                                                     class="h-44 max-w-full object-contain transition-transform duration-200 group-hover:scale-[1.03]">
                                             @else
                                                 {{-- Фирменная этикетка PCC в карточке --}}
-                                                <div class="relative select-none bg-white border border-[#D3E2EE] shadow-[0_8px_24px_-6px_rgba(14,47,63,0.12)] w-36 sm:w-40 aspect-[3/4] rounded-[4px] flex flex-col justify-between overflow-hidden transition-transform duration-200 group-hover:-translate-y-0.5">
-                                                    <div class="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-r from-slate-200/70 to-transparent pointer-events-none" aria-hidden="true"></div>
+                                                <div
+                                                    class="relative select-none bg-white border border-[#D3E2EE] shadow-[0_8px_24px_-6px_rgba(14,47,63,0.12)] w-36 sm:w-40 aspect-[3/4] rounded-[4px] flex flex-col justify-between overflow-hidden transition-transform duration-200 group-hover:-translate-y-0.5">
+                                                    <div class="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-r from-slate-200/70 to-transparent pointer-events-none"
+                                                        aria-hidden="true"></div>
 
                                                     <div class="px-3 pt-2.5 pb-2 flex-1 flex flex-col">
                                                         <div class="flex items-center justify-between gap-1 mb-2">
-                                                            <span class="font-mono uppercase tracking-wider text-slate-400 text-[8px] truncate">
+                                                            <span
+                                                                class="font-mono uppercase tracking-wider text-slate-400 text-[8px] truncate">
                                                                 {{ $product->sku ?: 'PCC' }}
                                                             </span>
-                                                            <span class="inline-flex items-center justify-center rounded-full bg-[#6E563B] text-white font-semibold tracking-wider uppercase px-1.5 py-0.5 text-[7px] shrink-0">
+                                                            <span
+                                                                class="inline-flex items-center justify-center rounded-full bg-[#6E563B] text-white font-semibold tracking-wider uppercase px-1.5 py-0.5 text-[7px] shrink-0">
                                                                 {{ $stampText }}
                                                             </span>
                                                         </div>
@@ -576,30 +616,42 @@
                                                         </div>
                                                     </div>
 
-                                                    <div style="background-color: {{ $bandHex }};" class="px-3 py-2 text-white flex flex-col justify-between gap-1.5">
-                                                        <p class="font-semibold uppercase leading-tight tracking-wide text-white/95 line-clamp-3 text-[7px]">
+                                                    <div style="background-color: {{ $bandHex }};"
+                                                        class="px-3 py-2 text-white flex flex-col justify-between gap-1.5">
+                                                        <p
+                                                            class="font-semibold uppercase leading-tight tracking-wide text-white/95 line-clamp-3 text-[7px]">
                                                             {{ $envLabel }} · {{ $product->category->name ?? 'Продукция PCC' }}
                                                         </p>
                                                         <div class="flex items-center gap-1">
-                                                            <span class="inline-flex items-center justify-center rounded-full border border-white/80 bg-white/10 text-white w-4 h-4">
-                                                                <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                                                            <span
+                                                                class="inline-flex items-center justify-center rounded-full border border-white/80 bg-white/10 text-white w-4 h-4">
+                                                                <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor"
+                                                                    stroke-width="2" viewBox="0 0 24 24">
+                                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                                        d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
                                                                 </svg>
                                                             </span>
-                                                            <span class="inline-flex items-center justify-center rounded-full border border-white/80 bg-white/10 text-white w-4 h-4">
-                                                                <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                                                            <span
+                                                                class="inline-flex items-center justify-center rounded-full border border-white/80 bg-white/10 text-white w-4 h-4">
+                                                                <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor"
+                                                                    stroke-width="2" viewBox="0 0 24 24">
+                                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                                        d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
                                                                 </svg>
                                                             </span>
                                                         </div>
                                                     </div>
 
-                                                    <div class="bg-white flex items-center justify-between border-t border-slate-100 px-3 py-1.5">
+                                                    <div
+                                                        class="bg-white flex items-center justify-between border-t border-slate-100 px-3 py-1.5">
                                                         <div class="flex items-center gap-1">
-                                                            <span class="font-extrabold tracking-tight text-[#D97706] text-[11px]">pcc</span>
-                                                            <span class="text-[#0E2F3F] font-medium leading-none text-[6px]">Navigator</span>
+                                                            <span
+                                                                class="font-extrabold tracking-tight text-[#D97706] text-[11px]">pcc</span>
+                                                            <span
+                                                                class="text-[#0E2F3F] font-medium leading-none text-[6px]">Navigator</span>
                                                         </div>
-                                                        <span class="font-mono text-slate-400 tabular-nums text-[7px] truncate max-w-[58px]">
+                                                        <span
+                                                            class="font-mono text-slate-400 tabular-nums text-[7px] truncate max-w-[58px]">
                                                             {{ $packRange }}
                                                         </span>
                                                     </div>
@@ -609,7 +661,8 @@
 
                                         <div class="p-5 flex-1 flex flex-col">
                                             <div class="flex items-center flex-wrap gap-1.5 text-xs text-slate-500 mb-2">
-                                                <span class="font-semibold text-[#0284C7]">{{ $product->category->name ?? '' }}</span>
+                                                <span
+                                                    class="font-semibold text-[#0284C7]">{{ $product->category->name ?? '' }}</span>
                                                 <span aria-hidden="true">·</span>
                                                 <span class="font-medium" style="color: {{ $textHex }};">{{ $envLabel }}</span>
                                                 @if($product->sku)
@@ -619,7 +672,8 @@
                                             </div>
 
                                             <h2 class="font-bold text-lg text-[#0E2F3F] leading-snug mb-2">
-                                                <a href="{{ route('product.show', $product->slug) }}" class="hover:text-[#0284C7] transition">
+                                                <a href="{{ route('product.show', $product->slug) }}"
+                                                    class="hover:text-[#0284C7] transition">
                                                     {{ $product->name }}
                                                 </a>
                                             </h2>
@@ -634,20 +688,23 @@
                                                 @if($foamLabel)
                                                     <div class="flex items-baseline justify-between gap-2">
                                                         <span class="text-slate-400 shrink-0">Пена / вид:</span>
-                                                        <span class="font-medium text-[#0E2F3F] text-right truncate">{{ $foamLabel }}</span>
+                                                        <span
+                                                            class="font-medium text-[#0E2F3F] text-right truncate">{{ $foamLabel }}</span>
                                                     </div>
                                                 @endif
                                                 @if($product->packaging)
                                                     <div class="flex items-baseline justify-between gap-2">
                                                         <span class="text-slate-400 shrink-0">Тара:</span>
-                                                        <span class="font-mono text-slate-700 tabular-nums text-right truncate">{{ $product->packaging }}</span>
+                                                        <span
+                                                            class="font-mono text-slate-700 tabular-nums text-right truncate">{{ $product->packaging }}</span>
                                                     </div>
                                                 @endif
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div class="px-5 py-3.5 bg-[#FAFDFE] border-t border-[#E5EFF8] flex items-center justify-between gap-2">
+                                    <div
+                                        class="px-5 py-3.5 bg-[#FAFDFE] border-t border-[#E5EFF8] flex items-center justify-between gap-2">
                                         <a href="{{ route('product.show', $product->slug) }}"
                                             class="inline-flex items-center gap-1 text-xs font-semibold text-[#0284C7] hover:text-[#0E2F3F] transition whitespace-nowrap">
                                             Паспорт средства →
@@ -676,8 +733,10 @@
                         </div>
                     @endif
 
-                    <div id="chem-empty-notice" class="hidden mt-6 bg-white border border-[#D3E2EE] rounded-2xl p-8 text-center">
-                        <p class="font-bold text-base text-[#0E2F3F] mb-2">На этой странице нет позиций с выбранной средой</p>
+                    <div id="chem-empty-notice"
+                        class="hidden mt-6 bg-white border border-[#D3E2EE] rounded-2xl p-8 text-center">
+                        <p class="font-bold text-base text-[#0E2F3F] mb-2">На этой странице нет позиций с выбранной средой
+                        </p>
                         <button type="button" onclick="filterByChemClass('all')"
                             class="mt-2 bg-[#0E2F3F] hover:bg-[#17445A] text-white px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer">
                             Показать все позиции страницы
@@ -693,7 +752,8 @@
     </div>
 
     {{-- МОДАЛЬНОЕ ОКНО: СПРАВОЧНИК ТАРЫ --}}
-    <div id="packaging-modal" class="hidden fixed inset-0 z-50 bg-[#09202C]/70 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto"
+    <div id="packaging-modal"
+        class="hidden fixed inset-0 z-50 bg-[#09202C]/70 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto"
         role="dialog" aria-modal="true" aria-labelledby="packaging-modal-title">
         <div class="bg-white border border-[#D3E2EE] rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden my-8">
             <div class="bg-[#0E2F3F] text-white px-6 py-4 flex items-center justify-between gap-4">
@@ -726,13 +786,15 @@
                             ];
                         @endphp
                         @foreach($packagingGuide as $pack)
-                            <div class="px-4 py-3 flex items-center justify-between gap-4 bg-white hover:bg-[#F2F7FB] transition-colors">
+                            <div
+                                class="px-4 py-3 flex items-center justify-between gap-4 bg-white hover:bg-[#F2F7FB] transition-colors">
                                 <div>
                                     <div class="font-semibold text-sm text-[#0E2F3F]">{{ $pack['title'] }}</div>
                                     <div class="text-xs text-slate-500 mt-0.5">{{ $pack['note'] }}</div>
                                 </div>
                                 <div class="text-right shrink-0">
-                                    <span class="font-mono text-xs font-semibold text-[#0284C7] tabular-nums">{{ $pack['vol'] }}</span>
+                                    <span
+                                        class="font-mono text-xs font-semibold text-[#0284C7] tabular-nums">{{ $pack['vol'] }}</span>
                                     <div class="text-[11px] text-slate-400">{{ $pack['mat'] }}</div>
                                 </div>
                             </div>
@@ -742,7 +804,7 @@
 
                 <div class="lg:col-span-5">
                     <h4 class="font-bold text-sm text-[#0E2F3F] mb-3">Направления применения</h4>
-                    <div class="bg-[#0E2F3F] text-white rounded-xl p-5 space-y-2.5 text-xs text-[#E2EEF6]">
+                    <div class="bg-[#0E2F3F] rounded-xl p-5 space-y-2.5 text-xs text-[#E2EEF6]">
                         <div>• СИП-мойка (замкнутые контуры CIP)</div>
                         <div>• Пенная мойка и пеногенераторы</div>
                         <div>• Дезинфекция поверхностей, инвентаря и тары</div>
@@ -758,7 +820,8 @@
     </div>
 
     {{-- МОДАЛЬНОЕ ОКНО: TDS ПРЕДПРОСМОТР --}}
-    <div id="tds-modal" class="hidden fixed inset-0 z-50 bg-[#09202C]/70 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto"
+    <div id="tds-modal"
+        class="hidden fixed inset-0 z-50 bg-[#09202C]/70 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto"
         role="dialog" aria-modal="true" aria-labelledby="tds-modal-title">
         <div class="bg-white border border-[#D3E2EE] rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden my-8">
             <div class="bg-[#0E2F3F] text-white px-6 py-4 flex items-center justify-between gap-4 print:hidden">
@@ -784,9 +847,11 @@
             <div class="p-6 sm:p-8 space-y-5 max-h-[75vh] overflow-y-auto text-sm text-slate-700">
                 <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-[#D3E2EE]">
                     <div>
-                        <div class="text-xs uppercase tracking-wider text-[#2CA9CB] font-semibold mb-1">Технический лист продукта (TDS)</div>
+                        <div class="text-xs uppercase tracking-wider text-[#2CA9CB] font-semibold mb-1">Технический лист
+                            продукта (TDS)</div>
                         <h3 id="tds-body-name" class="text-2xl font-extrabold text-[#0E2F3F]"></h3>
-                        <p class="text-xs text-slate-500 mt-1">Изготовитель: ООО «ПЦЦ Консьюмер Продактс Навигатор», г. Гродно, Скидельское шоссе, 20А/2</p>
+                        <p class="text-xs text-slate-500 mt-1">Изготовитель: ООО «ПЦЦ Консьюмер Продактс Навигатор», г.
+                            Гродно, Скидельское шоссе, 20А/2</p>
                     </div>
                     <div class="text-left sm:text-right font-mono text-xs text-slate-500 shrink-0">
                         <div>Артикул: <span id="tds-body-sku"></span></div>
@@ -838,8 +903,8 @@
     </div>
 
     {{-- ВЫДВИЖНАЯ ПАНЕЛЬ: ЗАПРОС КП --}}
-    <div id="quote-drawer" class="hidden fixed inset-0 z-50 bg-[#09202C]/70 backdrop-blur-xs justify-end"
-        role="dialog" aria-modal="true" aria-labelledby="quote-drawer-title">
+    <div id="quote-drawer" class="hidden fixed inset-0 z-50 bg-[#09202C]/70 backdrop-blur-xs justify-end" role="dialog"
+        aria-modal="true" aria-labelledby="quote-drawer-title">
         <div class="bg-white w-full max-w-lg h-full shadow-2xl border-l border-[#D3E2EE] flex flex-col">
             <div class="bg-[#0E2F3F] text-white px-6 py-5 flex items-center justify-between gap-4 shrink-0">
                 <div>
@@ -858,11 +923,13 @@
                             <span class="text-xs font-semibold text-[#0E2F3F]">
                                 Выбранные позиции (<span id="drawer-quote-count">0</span>)
                             </span>
-                            <button type="button" onclick="clearQuoteItems()" class="text-xs text-slate-500 hover:text-red-600 cursor-pointer">
+                            <button type="button" onclick="clearQuoteItems()"
+                                class="text-xs text-slate-500 hover:text-red-600 cursor-pointer">
                                 Очистить список
                             </button>
                         </div>
-                        <div id="quote-items-list" class="border border-[#D3E2EE] rounded-xl divide-y divide-[#D3E2EE] bg-[#F2F7FB]"></div>
+                        <div id="quote-items-list"
+                            class="border border-[#D3E2EE] rounded-xl divide-y divide-[#D3E2EE] bg-[#F2F7FB]"></div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-1.5 p-1 bg-[#E5EFF8] rounded-xl border border-[#D3E2EE]">
@@ -879,18 +946,21 @@
 
                     <div class="space-y-3.5">
                         <div>
-                            <label for="quote-name" class="block text-xs font-medium text-slate-700 mb-1">Контактное лицо *</label>
+                            <label for="quote-name" class="block text-xs font-medium text-slate-700 mb-1">Контактное лицо
+                                *</label>
                             <input id="quote-name" type="text" required placeholder="Иван Петров"
                                 class="w-full bg-white border border-[#D3E2EE] rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#2CA9CB]">
                         </div>
                         <div>
-                            <label for="quote-company" class="block text-xs font-medium text-slate-700 mb-1">Предприятие / организация</label>
+                            <label for="quote-company" class="block text-xs font-medium text-slate-700 mb-1">Предприятие /
+                                организация</label>
                             <input id="quote-company" type="text" placeholder="ОАО «Молочный комбинат»"
                                 class="w-full bg-white border border-[#D3E2EE] rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#2CA9CB]">
                         </div>
                         <div class="grid sm:grid-cols-2 gap-3.5">
                             <div>
-                                <label for="quote-phone" class="block text-xs font-medium text-slate-700 mb-1">Телефон *</label>
+                                <label for="quote-phone" class="block text-xs font-medium text-slate-700 mb-1">Телефон
+                                    *</label>
                                 <input id="quote-phone" type="tel" required placeholder="+375 29 000-00-00"
                                     class="w-full bg-white border border-[#D3E2EE] rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#2CA9CB]">
                             </div>
@@ -901,12 +971,14 @@
                             </div>
                         </div>
                         <div>
-                            <label for="quote-comment" class="block text-xs font-medium text-slate-700 mb-1">Комментарий или требуемые объёмы</label>
-                            <textarea id="quote-comment" rows="3" placeholder="Укажите требуемый объём, тару или запрос на образцы..."
+                            <label for="quote-comment" class="block text-xs font-medium text-slate-700 mb-1">Комментарий или
+                                требуемые объёмы</label>
+                            <textarea id="quote-comment" rows="3"
+                                placeholder="Укажите требуемый объём, тару или запрос на образцы..."
                                 class="w-full bg-white border border-[#D3E2EE] rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#2CA9CB]"></textarea>
                         </div>
                     </div>
-
+                    <x-antibot-fields />
                     <button type="submit" id="quote-submit-btn"
                         class="w-full bg-[#2CA9CB] hover:bg-[#2393B3] text-white px-5 py-3 rounded-lg text-sm font-semibold transition-colors cursor-pointer">
                         Отправить запрос в коммерческий отдел
@@ -916,12 +988,16 @@
         </div>
     </div>
     {{-- ПЛАВАЮЩАЯ КНОПКА ВНИЗУ ЭКРАНА: СОЗДАТЬ ЗАПРОС --}}
-{{-- ПЛАВАЮЩАЯ КНОПКА ВНИЗУ ЭКРАНА: СОЗДАТЬ ЗАПРОС --}}
-    <div id="floating-quote-bar" class="hidden fixed bottom-5 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-40">
-        <div class="bg-[#0E2F3F]/95 backdrop-blur-md text-white border border-white/15 rounded-xl pl-4 pr-2.5 py-2 shadow-[0_16px_40px_-10px_rgba(9,32,44,0.55)] flex items-center justify-between gap-3 sm:min-w-[360px]">
+    {{-- ПЛАВАЮЩАЯ КНОПКА ВНИЗУ ЭКРАНА: СОЗДАТЬ ЗАПРОС --}}
+    <div id="floating-quote-bar"
+        class="hidden fixed bottom-5 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-40">
+        <div
+            class="bg-[#0E2F3F]/95 backdrop-blur-md text-white border border-white/15 rounded-xl pl-4 pr-2.5 py-2 shadow-[0_16px_40px_-10px_rgba(9,32,44,0.55)] flex items-center justify-between gap-3 sm:min-w-[360px]">
             <div class="flex items-center gap-2.5 text-sm">
-                <svg class="w-4 h-4 text-[#38BDF8] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9h6m-6 4h4" />
+                <svg class="w-4 h-4 text-[#38BDF8] shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9h6m-6 4h4" />
                 </svg>
                 <span class="text-[#C8DCE8]">В запросе:</span>
                 <span id="floating-quote-count" class="font-mono font-bold text-white tabular-nums">0</span>
@@ -933,8 +1009,7 @@
                 </button>
                 <button type="button" onclick="clearQuoteItems()"
                     class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
-                    title="Очистить и закрыть"
-                    aria-label="Очистить список и закрыть">
+                    title="Очистить и закрыть" aria-label="Очистить список и закрыть">
                     ✕
                 </button>
             </div>
@@ -943,285 +1018,288 @@
 @endsection
 
 @push('scripts')
-<script>
-    window.__PCC_PRODUCTS = @json($jsProducts);
+    <script>
+        window.__PCC_PRODUCTS = @json($jsProducts);
 
-    (function () {
-        const STORAGE_KEY = 'pcc_quote_items_v1';
+        (function () {
+            const STORAGE_KEY = 'pcc_quote_items_v1';
 
-        function loadQuote() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                return raw ? JSON.parse(raw) : [];
-            } catch (e) {
-                return [];
+            function loadQuote() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    return raw ? JSON.parse(raw) : [];
+                } catch (e) {
+                    return [];
+                }
             }
-        }
 
-        function saveQuote(items) {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-            } catch (e) {}
-            syncQuoteUI();
-        }
-
-        function syncQuoteUI() {
-            const items = loadQuote();
-            const count = items.length;
-            const heroCount = document.getElementById('hero-quote-count');
-            const barBtn = document.getElementById('bar-quote-btn');
-            const floatingBar = document.getElementById('floating-quote-bar');
-            const floatingCount = document.getElementById('floating-quote-count');
-            const barCount = document.getElementById('bar-quote-count');
-            const drawerCount = document.getElementById('drawer-quote-count');
-            const wrapper = document.getElementById('quote-items-wrapper');
-            const list = document.getElementById('quote-items-list');
-
-            if (heroCount) heroCount.textContent = count > 0 ? `(${count})` : '';
-            if (barCount) barCount.textContent = String(count);
-            if (barBtn) {
-                barBtn.classList.toggle('hidden', count === 0);
-                barBtn.classList.toggle('inline-flex', count > 0);
+            function saveQuote(items) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+                } catch (e) { }
+                syncQuoteUI();
             }
-            if (drawerCount) drawerCount.textContent = String(count);
-            if (floatingCount) floatingCount.textContent = String(count);
-            if (floatingBar) floatingBar.classList.toggle('hidden', count === 0);
 
-            document.querySelectorAll('[data-quote-btn]').forEach((btn) => {
-                const id = Number(btn.getAttribute('data-quote-btn'));
-                const exists = items.some((i) => Number(i.id) === id);
-                btn.textContent = exists ? '✓ В заявке' : '+ В запрос';
-                btn.classList.toggle('bg-emerald-700', exists);
-                btn.classList.toggle('bg-[#0E2F3F]', !exists);
-                btn.classList.toggle('hover:bg-[#17445A]', !exists);
-            });
+            function syncQuoteUI() {
+                const items = loadQuote();
+                const count = items.length;
+                const heroCount = document.getElementById('hero-quote-count');
+                const barBtn = document.getElementById('bar-quote-btn');
+                const floatingBar = document.getElementById('floating-quote-bar');
+                const floatingCount = document.getElementById('floating-quote-count');
+                const barCount = document.getElementById('bar-quote-count');
+                const drawerCount = document.getElementById('drawer-quote-count');
+                const wrapper = document.getElementById('quote-items-wrapper');
+                const list = document.getElementById('quote-items-list');
 
-            if (wrapper && list) {
-                wrapper.classList.toggle('hidden', count === 0);
-                list.innerHTML = '';
-                items.forEach((item) => {
-                    const row = document.createElement('div');
-                    row.className = 'px-3.5 py-2.5 flex items-center justify-between gap-3 text-sm';
+                if (heroCount) heroCount.textContent = count > 0 ? `(${count})` : '';
+                if (barCount) barCount.textContent = String(count);
+                if (barBtn) {
+                    barBtn.classList.toggle('hidden', count === 0);
+                    barBtn.classList.toggle('inline-flex', count > 0);
+                }
+                if (drawerCount) drawerCount.textContent = String(count);
+                if (floatingCount) floatingCount.textContent = String(count);
+                if (floatingBar) floatingBar.classList.toggle('hidden', count === 0);
 
-                    const info = document.createElement('div');
-                    info.className = 'min-w-0';
+                document.querySelectorAll('[data-quote-btn]').forEach((btn) => {
+                    const id = Number(btn.getAttribute('data-quote-btn'));
+                    const exists = items.some((i) => Number(i.id) === id);
+                    btn.textContent = exists ? '✓ В заявке' : '+ В запрос';
+                    btn.classList.toggle('bg-emerald-700', exists);
+                    btn.classList.toggle('bg-[#0E2F3F]', !exists);
+                    btn.classList.toggle('hover:bg-[#17445A]', !exists);
+                });
 
-                    const title = document.createElement('div');
-                    title.className = 'font-semibold text-[#0E2F3F] truncate';
-                    title.textContent = item.name;
+                if (wrapper && list) {
+                    wrapper.classList.toggle('hidden', count === 0);
+                    list.innerHTML = '';
+                    items.forEach((item) => {
+                        const row = document.createElement('div');
+                        row.className = 'px-3.5 py-2.5 flex items-center justify-between gap-3 text-sm';
 
-                    const meta = document.createElement('div');
-                    meta.className = 'text-xs text-slate-500 font-mono truncate';
-                    meta.textContent = `${item.sku} · ${item.packaging}`;
+                        const info = document.createElement('div');
+                        info.className = 'min-w-0';
 
-                    info.appendChild(title);
-                    info.appendChild(meta);
+                        const title = document.createElement('div');
+                        title.className = 'font-semibold text-[#0E2F3F] truncate';
+                        title.textContent = item.name;
 
-                    const rmBtn = document.createElement('button');
-                    rmBtn.type = 'button';
-                    rmBtn.className = 'px-2 py-1 text-xs text-slate-400 hover:text-red-600 cursor-pointer shrink-0';
-                    rmBtn.textContent = '✕';
-                    rmBtn.setAttribute('aria-label', 'Удалить позицию');
-                    rmBtn.onclick = () => window.removeQuoteItem(item.id);
+                        const meta = document.createElement('div');
+                        meta.className = 'text-xs text-slate-500 font-mono truncate';
+                        meta.textContent = `${item.sku} · ${item.packaging}`;
 
-                    row.appendChild(info);
-                    row.appendChild(rmBtn);
-                    list.appendChild(row);
+                        info.appendChild(title);
+                        info.appendChild(meta);
+
+                        const rmBtn = document.createElement('button');
+                        rmBtn.type = 'button';
+                        rmBtn.className = 'px-2 py-1 text-xs text-slate-400 hover:text-red-600 cursor-pointer shrink-0';
+                        rmBtn.textContent = '✕';
+                        rmBtn.setAttribute('aria-label', 'Удалить позицию');
+                        rmBtn.onclick = () => window.removeQuoteItem(item.id);
+
+                        row.appendChild(info);
+                        row.appendChild(rmBtn);
+                        list.appendChild(row);
+                    });
+                }
+            }
+
+            window.toggleQuoteItem = function (productId) {
+                const p = window.__PCC_PRODUCTS[productId];
+                if (!p) return;
+                const items = loadQuote();
+                const idx = items.findIndex((i) => Number(i.id) === Number(productId));
+                if (idx >= 0) {
+                    items.splice(idx, 1);
+                } else {
+                    items.push({ id: p.id, name: p.name, sku: p.sku, packaging: p.packaging });
+                }
+                saveQuote(items);
+            };
+
+            window.removeQuoteItem = function (productId) {
+                const items = loadQuote().filter((i) => Number(i.id) !== Number(productId));
+                saveQuote(items);
+            };
+
+            window.clearQuoteItems = function () {
+                saveQuote([]);
+            };
+
+            window.openPackagingModal = function () {
+                const modal = document.getElementById('packaging-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            };
+
+            window.closePackagingModal = function () {
+                const modal = document.getElementById('packaging-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            window.openTdsModal = function (productId) {
+                const p = window.__PCC_PRODUCTS[productId];
+                if (!p) return;
+
+                document.getElementById('tds-modal-title').textContent = `Техническое описание (TDS) — ${p.name}`;
+                document.getElementById('tds-modal-subtitle').textContent = `${p.sku} · ООО «ПЦЦ Консьюмер Продактс Навигатор»`;
+                document.getElementById('tds-body-name').textContent = p.name;
+                document.getElementById('tds-body-sku').textContent = p.sku;
+                document.getElementById('tds-body-brand').textContent = p.brand;
+                document.getElementById('tds-body-category').textContent = p.category;
+                document.getElementById('tds-body-desc').textContent = p.description || p.shortDescription || '—';
+                document.getElementById('tds-spec-env').textContent = p.envLabel;
+                document.getElementById('tds-spec-foam').textContent = p.foam;
+                document.getElementById('tds-spec-ph').textContent = p.ph;
+                document.getElementById('tds-spec-conc').textContent = p.concentration;
+                document.getElementById('tds-spec-exp').textContent = p.exposure;
+                document.getElementById('tds-spec-ctrl').textContent = p.controlMethod;
+                document.getElementById('tds-spec-pack').textContent = p.packaging;
+
+                const pdfLink = document.getElementById('tds-pdf-link');
+                if (p.tdsUrl) {
+                    pdfLink.href = p.tdsUrl;
+                    pdfLink.classList.remove('hidden');
+                    pdfLink.classList.add('inline-flex');
+                } else {
+                    pdfLink.classList.add('hidden');
+                    pdfLink.classList.remove('inline-flex');
+                }
+
+                const modal = document.getElementById('tds-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            };
+
+            window.closeTdsModal = function () {
+                const modal = document.getElementById('tds-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            window.openQuoteDrawer = function () {
+                syncQuoteUI();
+                const drawer = document.getElementById('quote-drawer');
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            };
+
+            window.closeQuoteDrawer = function () {
+                const drawer = document.getElementById('quote-drawer');
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            };
+
+            window.setQuoteType = function (type) {
+                document.getElementById('quote-type-input').value = type;
+                const b2b = document.getElementById('quote-type-b2b');
+                const stm = document.getElementById('quote-type-stm');
+                if (type === 'b2b') {
+                    b2b.className = 'py-2.5 px-3 rounded-lg text-xs font-semibold bg-white text-[#0E2F3F] shadow-xs transition-colors cursor-pointer';
+                    stm.className = 'py-2.5 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0E2F3F] transition-colors cursor-pointer';
+                } else {
+                    stm.className = 'py-2.5 px-3 rounded-lg text-xs font-semibold bg-white text-[#0E2F3F] shadow-xs transition-colors cursor-pointer';
+                    b2b.className = 'py-2.5 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0E2F3F] transition-colors cursor-pointer';
+                }
+            };
+
+            window.filterByChemClass = function (chemKey) {
+                const items = document.querySelectorAll('[data-product-item]');
+                let visible = 0;
+
+                items.forEach((el) => {
+                    const match = chemKey === 'all' || el.getAttribute('data-chem-class') === chemKey;
+                    el.classList.toggle('hidden', !match);
+                    if (match) visible++;
+                });
+
+                document.querySelectorAll('[data-chem-btn]').forEach((btn) => {
+                    const active = btn.getAttribute('data-chem-btn') === chemKey;
+                    btn.className = active
+                        ? 'w-full flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-[#0E2F3F] text-white'
+                        : 'w-full flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer bg-[#F8FBFE] text-slate-700 hover:bg-[#EEF5FC]';
+                });
+
+                const resetBtn = document.getElementById('chem-reset-btn');
+                if (resetBtn) resetBtn.classList.toggle('hidden', chemKey === 'all');
+
+                const emptyNotice = document.getElementById('chem-empty-notice');
+                if (emptyNotice) emptyNotice.classList.toggle('hidden', items.length === 0 || visible > 0);
+            };
+
+            const form = document.getElementById('quote-drawer-form');
+            if (form) {
+                form.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+                    const submitBtn = document.getElementById('quote-submit-btn');
+                    const items = loadQuote();
+                    const selectedLines = items.map((i) => `• ${i.name} (${i.sku})`).join('\n');
+                    const rawComment = document.getElementById('quote-comment').value.trim();
+                    const message = [
+                        selectedLines ? `Выбранные позиции из каталога:\n${selectedLines}` : '',
+                        rawComment ? `Комментарий:\n${rawComment}` : '',
+                    ].filter(Boolean).join('\n\n') || 'Запрос КП из каталога продукции';
+
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Отправка...';
+
+                    try {
+                        const res = await fetch('{{ route('leads.store') }}', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                            },
+                            body: JSON.stringify({
+                                type: document.getElementById('quote-type-input').value,
+                                name: document.getElementById('quote-name').value.trim(),
+                                company: document.getElementById('quote-company').value.trim(),
+                                phone: document.getElementById('quote-phone').value.trim(),
+                                email: document.getElementById('quote-email').value.trim(),
+                                message: message,
+                                website: form.querySelector('[name="website"]')?.value || '',
+                                form_token: form.querySelector('[name="form_token"]')?.value || '',
+                                antibot_answer: form.querySelector('[name="antibot_answer"]')?.value || '',
+                            }),
+                        });
+
+                        const data = await res.json();
+                        if (!res.ok) throw new Error(data.message || 'Ошибка отправки заявки');
+
+                        form.reset();
+                        clearQuoteItems();
+                        closeQuoteDrawer();
+                        if (typeof showToast === 'function') {
+                            showToast('Заявка отправлена', data.message || 'Менеджер свяжется с вами в ближайшее время.');
+                        }
+                    } catch (err) {
+                        if (typeof showToast === 'function') {
+                            showToast('Ошибка', err.message || 'Проверьте заполнение полей.', true);
+                        }
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Отправить запрос в коммерческий отдел';
+                    }
                 });
             }
-        }
 
-        window.toggleQuoteItem = function (productId) {
-            const p = window.__PCC_PRODUCTS[productId];
-            if (!p) return;
-            const items = loadQuote();
-            const idx = items.findIndex((i) => Number(i.id) === Number(productId));
-            if (idx >= 0) {
-                items.splice(idx, 1);
-            } else {
-                items.push({ id: p.id, name: p.name, sku: p.sku, packaging: p.packaging });
-            }
-            saveQuote(items);
-        };
+            // Закрытие по клику на фон
+            ['packaging-modal', 'tds-modal', 'quote-drawer'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('click', (e) => {
+                    if (e.target === el) {
+                        el.classList.add('hidden');
+                        el.classList.remove('flex');
+                    }
+                });
+            });
 
-        window.removeQuoteItem = function (productId) {
-            const items = loadQuote().filter((i) => Number(i.id) !== Number(productId));
-            saveQuote(items);
-        };
-
-        window.clearQuoteItems = function () {
-            saveQuote([]);
-        };
-
-        window.openPackagingModal = function () {
-            const modal = document.getElementById('packaging-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        };
-
-        window.closePackagingModal = function () {
-            const modal = document.getElementById('packaging-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        };
-
-        window.openTdsModal = function (productId) {
-            const p = window.__PCC_PRODUCTS[productId];
-            if (!p) return;
-
-            document.getElementById('tds-modal-title').textContent = `Техническое описание (TDS) — ${p.name}`;
-            document.getElementById('tds-modal-subtitle').textContent = `${p.sku} · ООО «ПЦЦ Консьюмер Продактс Навигатор»`;
-            document.getElementById('tds-body-name').textContent = p.name;
-            document.getElementById('tds-body-sku').textContent = p.sku;
-            document.getElementById('tds-body-brand').textContent = p.brand;
-            document.getElementById('tds-body-category').textContent = p.category;
-            document.getElementById('tds-body-desc').textContent = p.description || p.shortDescription || '—';
-            document.getElementById('tds-spec-env').textContent = p.envLabel;
-            document.getElementById('tds-spec-foam').textContent = p.foam;
-            document.getElementById('tds-spec-ph').textContent = p.ph;
-            document.getElementById('tds-spec-conc').textContent = p.concentration;
-            document.getElementById('tds-spec-exp').textContent = p.exposure;
-            document.getElementById('tds-spec-ctrl').textContent = p.controlMethod;
-            document.getElementById('tds-spec-pack').textContent = p.packaging;
-
-            const pdfLink = document.getElementById('tds-pdf-link');
-            if (p.tdsUrl) {
-                pdfLink.href = p.tdsUrl;
-                pdfLink.classList.remove('hidden');
-                pdfLink.classList.add('inline-flex');
-            } else {
-                pdfLink.classList.add('hidden');
-                pdfLink.classList.remove('inline-flex');
-            }
-
-            const modal = document.getElementById('tds-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        };
-
-        window.closeTdsModal = function () {
-            const modal = document.getElementById('tds-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        };
-
-        window.openQuoteDrawer = function () {
             syncQuoteUI();
-            const drawer = document.getElementById('quote-drawer');
-            drawer.classList.remove('hidden');
-            drawer.classList.add('flex');
-        };
-
-        window.closeQuoteDrawer = function () {
-            const drawer = document.getElementById('quote-drawer');
-            drawer.classList.add('hidden');
-            drawer.classList.remove('flex');
-        };
-
-        window.setQuoteType = function (type) {
-            document.getElementById('quote-type-input').value = type;
-            const b2b = document.getElementById('quote-type-b2b');
-            const stm = document.getElementById('quote-type-stm');
-            if (type === 'b2b') {
-                b2b.className = 'py-2.5 px-3 rounded-lg text-xs font-semibold bg-white text-[#0E2F3F] shadow-xs transition-colors cursor-pointer';
-                stm.className = 'py-2.5 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0E2F3F] transition-colors cursor-pointer';
-            } else {
-                stm.className = 'py-2.5 px-3 rounded-lg text-xs font-semibold bg-white text-[#0E2F3F] shadow-xs transition-colors cursor-pointer';
-                b2b.className = 'py-2.5 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0E2F3F] transition-colors cursor-pointer';
-            }
-        };
-
-        window.filterByChemClass = function (chemKey) {
-            const items = document.querySelectorAll('[data-product-item]');
-            let visible = 0;
-
-            items.forEach((el) => {
-                const match = chemKey === 'all' || el.getAttribute('data-chem-class') === chemKey;
-                el.classList.toggle('hidden', !match);
-                if (match) visible++;
-            });
-
-            document.querySelectorAll('[data-chem-btn]').forEach((btn) => {
-                const active = btn.getAttribute('data-chem-btn') === chemKey;
-                btn.className = active
-                    ? 'w-full flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-[#0E2F3F] text-white'
-                    : 'w-full flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer bg-[#F8FBFE] text-slate-700 hover:bg-[#EEF5FC]';
-            });
-
-            const resetBtn = document.getElementById('chem-reset-btn');
-            if (resetBtn) resetBtn.classList.toggle('hidden', chemKey === 'all');
-
-            const emptyNotice = document.getElementById('chem-empty-notice');
-            if (emptyNotice) emptyNotice.classList.toggle('hidden', items.length === 0 || visible > 0);
-        };
-
-        const form = document.getElementById('quote-drawer-form');
-        if (form) {
-            form.addEventListener('submit', async function (e) {
-                e.preventDefault();
-                const submitBtn = document.getElementById('quote-submit-btn');
-                const items = loadQuote();
-                const selectedLines = items.map((i) => `• ${i.name} (${i.sku})`).join('\n');
-                const rawComment = document.getElementById('quote-comment').value.trim();
-                const message = [
-                    selectedLines ? `Выбранные позиции из каталога:\n${selectedLines}` : '',
-                    rawComment ? `Комментарий:\n${rawComment}` : '',
-                ].filter(Boolean).join('\n\n') || 'Запрос КП из каталога продукции';
-
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Отправка...';
-
-                try {
-                    const res = await fetch('{{ route('leads.store') }}', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json',
-                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                        },
-                        body: JSON.stringify({
-                            type: document.getElementById('quote-type-input').value,
-                            name: document.getElementById('quote-name').value.trim(),
-                            company: document.getElementById('quote-company').value.trim(),
-                            phone: document.getElementById('quote-phone').value.trim(),
-                            email: document.getElementById('quote-email').value.trim(),
-                            message: message,
-                        }),
-                    });
-
-                    const data = await res.json();
-                    if (!res.ok) throw new Error(data.message || 'Ошибка отправки заявки');
-
-                    form.reset();
-                    clearQuoteItems();
-                    closeQuoteDrawer();
-                    if (typeof showToast === 'function') {
-                        showToast('Заявка отправлена', data.message || 'Менеджер свяжется с вами в ближайшее время.');
-                    }
-                } catch (err) {
-                    if (typeof showToast === 'function') {
-                        showToast('Ошибка', err.message || 'Проверьте заполнение полей.', true);
-                    }
-                } finally {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'Отправить запрос в коммерческий отдел';
-                }
-            });
-        }
-
-        // Закрытие по клику на фон
-        ['packaging-modal', 'tds-modal', 'quote-drawer'].forEach((id) => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.addEventListener('click', (e) => {
-                if (e.target === el) {
-                    el.classList.add('hidden');
-                    el.classList.remove('flex');
-                }
-            });
-        });
-
-        syncQuoteUI();
-    })();
-</script>
+        })();
+    </script>
 @endpush
