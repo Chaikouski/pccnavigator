@@ -915,6 +915,31 @@
             </div>
         </div>
     </div>
+    {{-- ПЛАВАЮЩАЯ КНОПКА ВНИЗУ ЭКРАНА: СОЗДАТЬ ЗАПРОС --}}
+{{-- ПЛАВАЮЩАЯ КНОПКА ВНИЗУ ЭКРАНА: СОЗДАТЬ ЗАПРОС --}}
+    <div id="floating-quote-bar" class="hidden fixed bottom-5 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-40">
+        <div class="bg-[#0E2F3F]/95 backdrop-blur-md text-white border border-white/15 rounded-xl pl-4 pr-2.5 py-2 shadow-[0_16px_40px_-10px_rgba(9,32,44,0.55)] flex items-center justify-between gap-3 sm:min-w-[360px]">
+            <div class="flex items-center gap-2.5 text-sm">
+                <svg class="w-4 h-4 text-[#38BDF8] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9h6m-6 4h4" />
+                </svg>
+                <span class="text-[#C8DCE8]">В запросе:</span>
+                <span id="floating-quote-count" class="font-mono font-bold text-white tabular-nums">0</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openQuoteDrawer()"
+                    class="inline-flex items-center gap-2 bg-[#2CA9CB] hover:bg-[#38BDF8] hover:text-[#0E2F3F] text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap">
+                    Создать запрос →
+                </button>
+                <button type="button" onclick="clearQuoteItems()"
+                    class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+                    title="Очистить и закрыть"
+                    aria-label="Очистить список и закрыть">
+                    ✕
+                </button>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @push('scripts')
@@ -945,6 +970,8 @@
             const count = items.length;
             const heroCount = document.getElementById('hero-quote-count');
             const barBtn = document.getElementById('bar-quote-btn');
+            const floatingBar = document.getElementById('floating-quote-bar');
+            const floatingCount = document.getElementById('floating-quote-count');
             const barCount = document.getElementById('bar-quote-count');
             const drawerCount = document.getElementById('drawer-quote-count');
             const wrapper = document.getElementById('quote-items-wrapper');
@@ -957,6 +984,8 @@
                 barBtn.classList.toggle('inline-flex', count > 0);
             }
             if (drawerCount) drawerCount.textContent = String(count);
+            if (floatingCount) floatingCount.textContent = String(count);
+            if (floatingBar) floatingBar.classList.toggle('hidden', count === 0);
 
             document.querySelectorAll('[data-quote-btn]').forEach((btn) => {
                 const id = Number(btn.getAttribute('data-quote-btn'));
