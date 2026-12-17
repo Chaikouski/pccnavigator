@@ -219,10 +219,10 @@
                                         class="text-sm font-medium text-slate-900 hover:text-sky-700 transition-colors tabular-nums">
                                         {{ $phone }}
                                     </a>
-                                    <button type="button" onclick="copyText('{{ $phone }}', 'Телефон скопирован', this)"
+                                    {{-- <button type="button" onclick="copyText('{{ $phone }}', 'Телефон скопирован', this)"
                                         class="text-xs font-medium text-slate-500 hover:text-slate-900 px-2.5 py-1 rounded hover:bg-slate-100 transition-colors cursor-pointer">
                                         Копировать
-                                    </button>
+                                    </button> --}}
                                 </div>
                             @endforeach
 
@@ -232,10 +232,10 @@
                                         class="text-sm font-medium text-sky-700 hover:text-sky-800 hover:underline">
                                         {{ $person['email'] }}
                                     </a>
-                                    <button type="button" onclick="copyText('{{ $person['email'] }}', 'Email скопирован', this)"
+                                    {{-- <button type="button" onclick="copyText('{{ $person['email'] }}', 'Email скопирован', this)"
                                         class="text-xs font-medium text-slate-500 hover:text-slate-900 px-2.5 py-1 rounded hover:bg-slate-100 transition-colors cursor-pointer">
                                         Копировать
-                                    </button>
+                                    </button> --}}
                                 </div>
                             @endif
 
